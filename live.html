@@ -882,7 +882,8 @@
       day27SundayShoulderPtNotesV2: true,
       day27SundayPtAptDualTabV3: true,
       day27SundayPtAptPhotosV4: true,
-      lastAction: '27일차(일) 🎓 PT노트 아파트 기구 실물 사진 장착 완료! 터치하면 확대됨 📸',
+      day27SundayPtSetsTimerV5: true,
+      lastAction: '27일차(일) 🎓 PT노트 카드마다 무게·횟수·완료체크·40초 휴식타이머 장착 완료! ⏱️🔥',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -891,6 +892,15 @@
           date: '11/25 (3회차 PT · 어깨)',
           part: '어깨·팔',
           gym: 'pt',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 5,
+          sets: [
+            { weight: 10, reps: 30, done: false },
+            { weight: 10, reps: 30, done: false },
+            { weight: 10, reps: 30, done: false },
+            { weight: 10, reps: 30, done: false }
+          ],
           exercise: '① 케이블 페이스 풀 (후면 어깨 1 · Stop & Go 30회)',
           setting: '정규 헬스장: 케이블 눈·이마 높이 + D-핸들 · 양발 나란히 몸 뒤로 15~20° 기대기 · 30회 × 4세트',
           cue: '[프레임·음성 정밀해독] 2·3·4번 손가락에 가볍게 걸고 앞으로 뻗을 때 날개뼈까지 쭉 빼서 최대 스트레칭! 당길 땐 팔꿈치를 귀 높이로 벌려 "양옆으로 찢어서 코에 맞히는 느낌(백스핀 엘보우)"으로 0.5초 정지(Stop & Go)!'
@@ -901,6 +911,15 @@
           part: '어깨·팔',
           gym: 'both',
           img: 'images/machine_pec_deck.jpg',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 5,
+          sets: [
+            { weight: 10, reps: 25, done: false },
+            { weight: 10, reps: 25, done: false },
+            { weight: 10, reps: 25, done: false },
+            { weight: 10, reps: 25, done: false }
+          ],
           exercise: '② 리버스 펙덱 플라이 (후면 어깨 2 · 짧은 20~30cm 고립!)',
           setting: '정규/아파트 동일: 펙덱 머신 반대로 앉기 · 저중량(10~15kg) × 20~30회 × 4세트',
           ptSetting: '정규 헬스장: 뉴텍 펙덱 머신 반대로 앉아 가슴 밀착 · 썸리스 오픈 그립 · 30회 × 4세트',
@@ -913,6 +932,14 @@
           part: '어깨·팔',
           gym: 'apt',
           img: 'images/machine_seated_row.jpg',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 2.5,
+          sets: [
+            { weight: 10, reps: 20, done: false },
+            { weight: 10, reps: 20, done: false },
+            { weight: 10, reps: 20, done: false }
+          ],
           exercise: '②-B 시티드 로우 바깥 가로 그립 (아파트 케이블 페이스풀 대체!)',
           setting: '아파트 헬스장: 사진 속 검은 바닥 시티드 로우 · 바깥쪽 가로 손잡이 10kg × 20회 × 3세트',
           cue: '[아파트 전용 대체] 아파트엔 케이블이 없으니 시티드 로우 가로 그립으로 페이스풀 대체! 어깨 뚜둑 방지(세로 그립 X) + 가슴 패드 밀착 후 양옆으로 찢는 느낌으로 당겨 0.5초 정지(Stop & Go)!'
@@ -923,6 +950,14 @@
           part: '어깨·팔',
           gym: 'both',
           svgId: 'a5_lateral',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 1,
+          sets: [
+            { weight: 3, reps: 40, done: false },
+            { weight: 3, reps: 40, done: false },
+            { weight: 3, reps: 40, done: false }
+          ],
           exercise: '③ 시티드 덤벨 3단 각도 사레레 (연속 40회 지옥 콤보!)',
           setting: '정규: 5kg / 아파트 혼자: 3~4kg × [숙여 20회 → 세워 하단 10회 → 견갑면 풀 10회] × 3세트',
           ptSetting: '정규 헬스장: 덤벨존 벤치 · 5kg(적응 전 3~4kg) × [20+10+10 = 40회 연속] × 3세트',
@@ -935,6 +970,15 @@
           part: '어깨·팔',
           gym: 'both',
           img: 'images/machine_chest_press.jpg',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 5,
+          sets: [
+            { weight: 15, reps: 15, done: false },
+            { weight: 15, reps: 15, done: false },
+            { weight: 15, reps: 15, done: false },
+            { weight: 15, reps: 15, done: false }
+          ],
           exercise: '④ 수직 어깨 프레스 (정규: 바벨 OHP ↔ 아파트: 숄더 프레스 머신)',
           setting: '정규: 파워랙 빈 봉 OHP / 아파트: 숄더 프레스 머신 15kg × 12~15회 × 4세트',
           ptSetting: '정규 헬스장: 파워랙 스탠딩 바벨 OHP (빈 봉 20kg · 전완 수직 · 12~15회 × 4세트)',
@@ -1497,8 +1541,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) PT노트 아파트 기구 실물 사진 장착 반영
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayPtAptPhotosV4)) {
+      // 27일차(2026-11-29 일) PT노트 카드 세트 무게·횟수·완료체크·40초 휴식타이머 장착 반영
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayPtSetsTimerV5)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
@@ -1590,6 +1634,9 @@
           (merged.courses[cKey] || []).forEach(item => {
             (item.sets || []).forEach(s => { s.done = false; });
           });
+        });
+        (merged.ptNotes || []).forEach(n => {
+          if (Array.isArray(n.sets)) n.sets.forEach(s => { s.done = false; });
         });
         // 이전 코스 기준 A상체 / B하체 자동 교차 전환 (화·토=홈트, 그 외 직전 A상체였으면 B하체)
         const dayOfWeek = new Date().getDay();
@@ -2529,6 +2576,79 @@
       showToast('🗑️ PT 노트가 삭제되었습니다.');
     }
 
+    function changePtSetWeight(noteId, setIdx, delta) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      if (!n || !Array.isArray(n.sets) || !n.sets[setIdx]) return;
+      n.sets[setIdx].weight = Math.max(0, Number((n.sets[setIdx].weight + delta).toFixed(1)));
+      renderPtNotes();
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${setIdx + 1}세트 무게: ${n.sets[setIdx].weight}${n.unit || 'kg'}`, true);
+    }
+
+    function inputPtSetWeight(noteId, setIdx, val) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      const num = parseFloat(val);
+      if (!n || !Array.isArray(n.sets) || !n.sets[setIdx] || isNaN(num) || num < 0) return;
+      n.sets[setIdx].weight = num;
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${setIdx + 1}세트 무게: ${num}${n.unit || 'kg'}`, true);
+    }
+
+    function changePtSetReps(noteId, setIdx, delta) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      if (!n || !Array.isArray(n.sets) || !n.sets[setIdx]) return;
+      n.sets[setIdx].reps = Math.max(1, n.sets[setIdx].reps + delta);
+      renderPtNotes();
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${setIdx + 1}세트 횟수: ${n.sets[setIdx].reps}${n.repUnit || '회'}`, true);
+    }
+
+    function inputPtSetReps(noteId, setIdx, val) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      const num = parseInt(val, 10);
+      if (!n || !Array.isArray(n.sets) || !n.sets[setIdx] || isNaN(num) || num < 1) return;
+      n.sets[setIdx].reps = num;
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${setIdx + 1}세트 횟수: ${num}${n.repUnit || '회'}`, true);
+    }
+
+    function addPtSet(noteId) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      if (!n) return;
+      if (!Array.isArray(n.sets)) n.sets = [];
+      const last = n.sets[n.sets.length - 1] || { weight: 10, reps: 15 };
+      n.sets.push({ weight: last.weight, reps: last.reps, done: false });
+      renderPtNotes();
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${n.sets.length}세트 추가`, true);
+    }
+
+    function removePtSet(noteId) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      if (!n || !Array.isArray(n.sets) || n.sets.length <= 1) {
+        showToast('⚠️ 최소 1세트는 남겨두어야 합니다!');
+        return;
+      }
+      n.sets.pop();
+      renderPtNotes();
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} 세트 축소 (총 ${n.sets.length}세트)`, true);
+    }
+
+    function togglePtSet(noteId, setIdx) {
+      const n = (state.ptNotes || []).find(x => x.id === noteId);
+      if (!n || !Array.isArray(n.sets) || !n.sets[setIdx]) return;
+      const setObj = n.sets[setIdx];
+      setObj.done = !setObj.done;
+      const setKcalDelta = 20;
+      if (setObj.done) {
+        state.todayWatchKcal = (state.todayWatchKcal || 0) + setKcalDelta;
+        if (!state.todayWatchHr || state.todayWatchHr === '기록 대기') {
+          state.todayWatchHr = '평균 128 BPM (PT루틴 추정)';
+        }
+        startRestTimer(40, { courseKey: 'pt', idx: noteId, setIdx: setIdx });
+      } else {
+        state.todayWatchKcal = Math.max(0, (state.todayWatchKcal || 0) - setKcalDelta);
+      }
+      renderPtNotes();
+      updateHeaderStats();
+      saveState(`🎓 ${n.exercise.split('(')[0].trim()} ${setIdx + 1}세트 (${setObj.weight}${n.unit || 'kg'}×${setObj.reps}${n.repUnit || '회'}) ${setObj.done ? '완료! (+20kcal · 40초 휴식)' : '취소'}`, true);
+    }
+
     function renderPtNotes() {
       const done = state.ptSessionsDone || 0;
       const countEl = document.getElementById('ptSessionsCount');
@@ -2597,8 +2717,66 @@
             ${getExerciseVisualSVG(n.svgId, true)}
           </div>
         ` : '');
+        const hasSets = Array.isArray(n.sets) && n.sets.length > 0;
+        const doneCount = hasSets ? n.sets.filter(s => s.done).length : 0;
+        const allDone = hasSets && doneCount === n.sets.length;
+        const step = n.weightStep || 5;
+        const unitLabel = n.unit || 'kg';
+        const repLabel = n.repUnit || '회';
+        const setsBlock = hasSets ? `
+          <div class="space-y-1.5 pt-1">
+            <div class="flex items-center justify-between text-[11px] font-extrabold">
+              <span class="text-indigo-300">🏋️ 세트 · 무게 · 횟수 (완료 시 40초 자동 타이머!)</span>
+              <span class="${allDone ? 'text-emerald-400' : 'text-amber-300'}">${doneCount} / ${n.sets.length} 완료</span>
+            </div>
+            ${n.sets.map((setObj, sIdx) => `
+              <div>
+                <div class="flex items-center justify-between gap-1.5 p-2 rounded-2xl border ${
+                  setObj.done ? 'bg-emerald-950/40 border-emerald-500/60' : 'bg-slate-950/90 border-slate-700/80'
+                }">
+                  <div class="w-11 text-center shrink-0">
+                    <span class="inline-block px-2 py-1 rounded-xl text-[11px] font-extrabold ${
+                      setObj.done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-indigo-300'
+                    }">${sIdx + 1}세트</span>
+                  </div>
+                  <div class="flex items-center space-x-1 bg-slate-900 border border-slate-700 rounded-xl px-1.5 py-1">
+                    <button onclick="changePtSetWeight(${n.id}, ${sIdx}, -${step})" class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-black text-white active:scale-90">-</button>
+                    <input type="number" step="0.5" value="${setObj.weight}"
+                      onchange="inputPtSetWeight(${n.id}, ${sIdx}, this.value)"
+                      class="w-9 text-center bg-transparent text-xs font-black text-emerald-400 focus:outline-none">
+                    <span class="text-[10px] text-slate-400 pr-0.5">${unitLabel}</span>
+                    <button onclick="changePtSetWeight(${n.id}, ${sIdx}, ${step})" class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-black text-white active:scale-90">+</button>
+                  </div>
+                  <div class="flex items-center space-x-1 bg-slate-900 border border-slate-700 rounded-xl px-1.5 py-1">
+                    <button onclick="changePtSetReps(${n.id}, ${sIdx}, -1)" class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-black text-white active:scale-90">-</button>
+                    <input type="number" value="${setObj.reps}"
+                      onchange="inputPtSetReps(${n.id}, ${sIdx}, this.value)"
+                      class="w-8 text-center bg-transparent text-xs font-black text-amber-300 focus:outline-none">
+                    <span class="text-[10px] text-slate-400 pr-0.5">${repLabel}</span>
+                    <button onclick="changePtSetReps(${n.id}, ${sIdx}, 1)" class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-black text-white active:scale-90">+</button>
+                  </div>
+                  <button id="setBtn-pt-${n.id}-${sIdx}" onclick="togglePtSet(${n.id}, ${sIdx})"
+                    class="px-2.5 py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 shrink-0 ${
+                      setObj.done ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow' : 'bg-indigo-600 text-white border-indigo-500'
+                    }">${setObj.done ? '✅ 완료' : '⬜ 완료'}</button>
+                </div>
+                <div id="inlineTimerBar-pt-${n.id}-${sIdx}"></div>
+              </div>
+            `).join('')}
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button onclick="addPtSet(${n.id})" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-950 text-indigo-300 border border-indigo-500/40 active:scale-95">
+                ➕ 세트 추가 (${n.sets.length + 1}세트)
+              </button>
+              ${n.sets.length > 1 ? `
+                <button onclick="removePtSet(${n.id})" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-400 border border-slate-700 active:scale-95">
+                  ➖ 삭제
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        ` : '';
         return `
-        <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-3 space-y-2">
+        <div class="bg-slate-900/90 border ${allDone ? 'border-emerald-500' : 'border-slate-700'} rounded-2xl p-3 space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -2617,9 +2795,11 @@
           <div class="text-xs text-slate-200 leading-relaxed bg-violet-950/30 border border-violet-500/20 rounded-xl px-2.5 py-2">
             💡 ${n.cue}
           </div>
+          ${setsBlock}
         </div>
       `;
       }).join('');
+      updateInlineTimerUI();
     }
 
     function switchTab(tabName, shouldSync = false) {
@@ -2940,6 +3120,7 @@
       display.className = 'w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-base font-extrabold shadow-inner';
       document.getElementById('timerTitle').textContent = '세트 완료 시 40초 자동 타이머';
       renderWorkoutList();
+      if (state.activeTab === 'ptNotes') renderPtNotes();
     }
 
     // 멀티태스킹 앱 전환 / 화면 잠금 해제 / 새로고침 복귀 시 실제 흐른 시간 즉시 반영!
