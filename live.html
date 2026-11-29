@@ -883,7 +883,8 @@
       day27SundayPtAptDualTabV3: true,
       day27SundayPtAptPhotosV4: true,
       day27SundayPtSetsTimerV5: true,
-      lastAction: '27일차(일) 🎓 PT노트 카드마다 무게·횟수·완료체크·40초 휴식타이머 장착 완료! ⏱️🔥',
+      day27SundayWorkoutAndDinnerV6: true,
+      lastAction: '27일차(일) 어깨 15세트 357회 완주 & 저녁 고추바사삭 반마리+소고기 등심 300g(1,295kcal · 단112g) 기록 완료 🏆🔥',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1021,13 +1022,32 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 0,
-      todayWatchHr: '일요일 혼자 헬스장 예정 (중강도 상체 + 오르막걷기 30분 🔥)',
-      waterCups: 2,
+      todayWatchKcal: 340,
+      todayWatchHr: '어깨 15세트 357회 완료! (3단 사레레 4세트 160회 💥)',
+      waterCups: 5,
       psylliumLunch: false,
       psylliumDinner: false,
-      todayMeals: [],
-      activeTab: 'ptNotes',
+      todayMeals: [
+        {
+          id: 1795946900002,
+          time: '오후 7:05',
+          name: '🥩 소고기 등심 300g (구이 · 단 54g)',
+          kcal: 720,
+          carb: 0,
+          protein: 54,
+          fat: 54
+        },
+        {
+          id: 1795946900001,
+          time: '오후 7:05',
+          name: '🍗 굽네 고추바사삭 반 마리 (오븐구이 · 단 58g)',
+          kcal: 575,
+          carb: 14,
+          protein: 58,
+          fat: 31
+        }
+      ],
+      activeTab: 'diet',
       courses: {
         courseA: [
           {
@@ -1387,6 +1407,12 @@
       },
       watchRecords: [
         {
+          date: '11/29 (일) · 27일차 🏆 혼자 어깨 15세트 357회 완주 & 초고단백 112g 저녁! 🔥',
+          weight: '최저 93.5 kg (-2.5kg · 토요일 치킨 완벽 청산!)',
+          activeKcal: '근력 15세트 357회 (56분 · 앱 340kcal / 유산소 포함 시 ~550+kcal)',
+          memo: '🔥 PT노트 아파트 대체 루틴 올클리어! 리버스펙덱 4세트(80회) + 시티드로우 가로 3세트(61회·막세트 15kg 증량!) + 3단 사레레 4세트(160회💥) + 숄더프레스 4세트(56회)! / 🍽️ 저녁: 굽네 고추바사삭 반마리(575) + 소고기 등심 300g(720) = 1,295kcal · 단백질 112g!!'
+        },
+        {
           date: '11/28 (토) · 26일차 🍗 휴식일 리피드 (고추바사삭 반마리 추가 · 총 2,410kcal)',
           weight: '최저 93.5 kg (-2.5kg · 일요일 헬스장으로 즉시 소각!)',
           activeKcal: '완전 휴식일 (소모 ~2,100~2,150kcal → +260~300kcal 소폭 흑자)',
@@ -1541,8 +1567,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) PT노트 카드 세트 무게·횟수·완료체크·40초 휴식타이머 장착 반영
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayPtSetsTimerV5)) {
+      // 27일차(2026-11-29 일) 어깨 15세트 357회 & 저녁 1,190kcal 동기화
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayWorkoutAndDinnerV6)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
