@@ -866,9 +866,34 @@
       day26SaturdayMeals2085V1: true,
       day26SaturdayMeals1835V2: true,
       day27SundaySoloGymInitV1: true,
-      lastAction: '27일차(일) 아파트 헬스장 혼자 운동 준비! 어제 고추바사삭 반 마리(+280kcal) 오르막걷기 30분으로 한 방에 소각 🔥',
+      day27SundayShoulderPtNotesV2: true,
+      lastAction: '27일차(일) 3회차 PT 어깨 영상 8개 완벽 분석 완료! PT노트에 후면·측면 3단 사레레·수직프레스 큐잉 영구 저장 🔥',
       ptSessionsDone: 4,
       ptNotes: [
+        {
+          id: 1795920000001,
+          date: '11/25 (3회차 PT · 어깨)',
+          part: '어깨·팔',
+          exercise: '🔥 후면 어깨 (리버스 펙덱 & 케이블 페이스풀 · 고반복 20~30회)',
+          setting: '아파트: 펙덱 머신 반대로 앉기 10~15kg × 20~30회 × 4세트 (저중량 고반복)',
+          cue: '[트레이너 핵심] ① 어깨 뒤로 세팅 후 팔을 앞으로 최대한 쭉 늘린 상태에서 시작! ② 손날(새끼손가락)로 옆·뒤를 때리듯 짧게 당기기(페이스풀은 양옆으로 찢어서 코에 맞히는 느낌·Stop&Go). ③ 올 때 말고 돌아갈 때(네거티브) 버티면서 천천히!'
+        },
+        {
+          id: 1795920000002,
+          date: '11/25 (3회차 PT · 어깨)',
+          part: '어깨·팔',
+          exercise: '💥 측면 어깨 3단 각도 콤보 사레레 (연속 40회 지옥 루틴!)',
+          setting: '아파트 덤벨존 벤치: 3~4kg(적응 시 5kg) × [숙여 20회 → 15도 세워 10회 → 정자세 10회] × 3세트',
+          cue: '[트레이너 핵심] 위로 드는 게 아니라 손등·새끼손가락 쪽으로 옆벽을 민다는 느낌! ① 상체 깊게 숙이고 가슴 살짝 내밀어 옆으로 짧게 20회 → 쉬지 않고 ② 상체 15도만 세워 10회 → ③ 상체 완전히 세우고 멀리 던지듯 10회 연속 마감!'
+        },
+        {
+          id: 1795920000003,
+          date: '11/25 (3회차 PT · 어깨)',
+          part: '어깨·팔',
+          exercise: '📐 전면·전체 어깨 수직 프레스 (OHP → 아파트 숄더프레스 머신)',
+          setting: '아파트: 숄더 프레스 머신 15kg × 12~15회 × 4세트 (L5-S1 허리 보호)',
+          cue: '[트레이너 핵심] 웨이트는 중력 운동! 팔꿈치가 항상 손잡이 바로 아래 일직선상에 있게 두고, 앞뒤로 흔들리지 않게 완벽한 수직 일자로 밀고 수직으로 내리기! (서서 바벨 OHP 대신 머신에 등 대고 하면 허리 부담 0%)'
+        },
         {
           id: 1795519100001,
           date: '11/24 (2회차 PT)',
@@ -1423,8 +1448,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) 토요일 고추바사삭 반마리 최종 반영 & 일요일 혼자 헬스장 모드 초기화
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundaySoloGymInitV1)) {
+      // 27일차(2026-11-29 일) 3회차 PT 어깨 영상 8개 분석 큐잉을 PT노트에 자동 반영
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayShoulderPtNotesV2)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
