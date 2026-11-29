@@ -559,20 +559,20 @@
 
         <div class="grid grid-cols-4 gap-1.5 text-center">
           <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2">
-            <div class="text-[11px] font-extrabold text-indigo-300">월요일</div>
-            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">등 · 이두</div>
+            <div class="text-[11px] font-extrabold text-emerald-300">월요일</div>
+            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">하체</div>
           </div>
           <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2">
-            <div class="text-[11px] font-extrabold text-rose-300">화요일</div>
-            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">가슴 · 삼두</div>
+            <div class="text-[11px] font-extrabold text-indigo-300">화요일</div>
+            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">등</div>
           </div>
           <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2">
-            <div class="text-[11px] font-extrabold text-emerald-300">수요일</div>
-            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">하체 · 코어</div>
+            <div class="text-[11px] font-extrabold text-amber-300">수요일</div>
+            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">어깨</div>
           </div>
           <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2">
-            <div class="text-[11px] font-extrabold text-amber-300">목요일</div>
-            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">어깨 · 팔</div>
+            <div class="text-[11px] font-extrabold text-indigo-300">목요일</div>
+            <div class="text-[10px] text-slate-300 mt-0.5 font-semibold">등</div>
           </div>
         </div>
 
@@ -610,11 +610,24 @@
         </button>
       </div>
 
-      <!-- 3. 부위별 필터 & 나만의 평생 운동 백과사전 -->
+      <!-- 3. 부위별 필터 & 나만의 평생 운동 백과사전 (PT 헬스장 / 아파트 헬스장 2-모드 전환!) -->
       <div class="bg-slate-800 border border-slate-700 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-white">📚 나만의 평생 운동 백과사전</h3>
           <span id="ptNotesCountBadge" class="text-[11px] font-bold text-violet-300">총 0개</span>
+        </div>
+
+        <!-- 🏋️ PT 헬스장 vs 🏢 아파트 헬스장 2-탭 스위처 -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-2xl border border-slate-700">
+          <button onclick="switchPtGymMode('pt')" id="ptGymMode-pt" class="py-2 rounded-xl text-xs font-black bg-violet-600 text-white shadow transition">
+            🏋️ PT 헬스장 (정규)
+          </button>
+          <button onclick="switchPtGymMode('apt')" id="ptGymMode-apt" class="py-2 rounded-xl text-xs font-bold text-slate-400 transition">
+            🏢 아파트 헬스장 (대체)
+          </button>
+        </div>
+        <div id="ptGymModeHint" class="text-[11px] text-violet-200 bg-violet-950/40 border border-violet-500/30 rounded-xl px-2.5 py-1.5 font-semibold">
+          🏋️ 정규 헬스장(케이블·파워랙·머신 풀버전) 기준 트레이너 정밀 큐잉 표시 중!
         </div>
 
         <div class="flex flex-wrap gap-1.5">
@@ -867,32 +880,61 @@
       day26SaturdayMeals1835V2: true,
       day27SundaySoloGymInitV1: true,
       day27SundayShoulderPtNotesV2: true,
-      lastAction: '27일차(일) 3회차 PT 어깨 영상 8개 완벽 분석 완료! PT노트에 후면·측면 3단 사레레·수직프레스 큐잉 영구 저장 🔥',
+      day27SundayPtAptDualTabV3: true,
+      lastAction: '27일차(일) 🎓 PT노트 [🏋️ PT 헬스장 / 🏢 아파트 헬스장] 2-탭 업그레이드 & 어깨 영상 8개 프레임 정밀 분석 완료! 🔥',
       ptSessionsDone: 4,
+      ptGymMode: 'apt',
       ptNotes: [
+        {
+          id: 1795920000004,
+          date: '11/25 (3회차 PT · 어깨)',
+          part: '어깨·팔',
+          gym: 'pt',
+          exercise: '① 케이블 페이스 풀 (후면 어깨 1 · Stop & Go 30회)',
+          setting: '정규 헬스장: 케이블 눈·이마 높이 + D-핸들 · 양발 나란히 몸 뒤로 15~20° 기대기 · 30회 × 4세트',
+          cue: '[프레임·음성 정밀해독] 2·3·4번 손가락에 가볍게 걸고 앞으로 뻗을 때 날개뼈까지 쭉 빼서 최대 스트레칭! 당길 땐 팔꿈치를 귀 높이로 벌려 "양옆으로 찢어서 코에 맞히는 느낌(백스핀 엘보우)"으로 0.5초 정지(Stop & Go)!'
+        },
         {
           id: 1795920000001,
           date: '11/25 (3회차 PT · 어깨)',
           part: '어깨·팔',
-          exercise: '🔥 후면 어깨 (리버스 펙덱 & 케이블 페이스풀 · 고반복 20~30회)',
-          setting: '아파트: 펙덱 머신 반대로 앉기 10~15kg × 20~30회 × 4세트 (저중량 고반복)',
-          cue: '[트레이너 핵심] ① 어깨 뒤로 세팅 후 팔을 앞으로 최대한 쭉 늘린 상태에서 시작! ② 손날(새끼손가락)로 옆·뒤를 때리듯 짧게 당기기(페이스풀은 양옆으로 찢어서 코에 맞히는 느낌·Stop&Go). ③ 올 때 말고 돌아갈 때(네거티브) 버티면서 천천히!'
+          gym: 'both',
+          exercise: '② 리버스 펙덱 플라이 (후면 어깨 2 · 짧은 20~30cm 고립!)',
+          setting: '정규/아파트 동일: 펙덱 머신 반대로 앉기 · 저중량(10~15kg) × 20~30회 × 4세트',
+          ptSetting: '정규 헬스장: 뉴텍 펙덱 머신 반대로 앉아 가슴 밀착 · 썸리스 오픈 그립 · 30회 × 4세트',
+          aptSetting: '아파트 헬스장: 나무바닥 거울 앞 펙덱 머신 반대로 앉기 · 10~15kg × 20~30회 × 4세트',
+          cue: '[초핵심 교정!] 팔을 등 뒤까지 확 젖히면 등·승모근이 다 가져감! ① 앞으로 최대한 쭉 늘린 뒤 ② 엄지 뺀 손날(새끼손가락 쪽)로 옆·뒤를 때리듯 겨우 20~30cm만 짧게 밀기 ③ "올 때 말고 갈 때(돌아오며 버티는 네거티브)" 천천히!'
+        },
+        {
+          id: 1795920000005,
+          date: '11/25 (3회차 PT · 어깨)',
+          part: '어깨·팔',
+          gym: 'apt',
+          exercise: '②-B 시티드 로우 바깥 가로 그립 (아파트 케이블 페이스풀 대체!)',
+          setting: '아파트 헬스장: 검은 바닥 시티드 로우 · 바깥 가로 그립 10kg × 20회 × 3세트',
+          cue: '[아파트 전용 대체] 아파트엔 케이블이 없으니 시티드 로우 가로 그립으로 페이스풀 대체! 어깨 뚜둑 방지(세로 그립 X) + 가슴 패드 밀착 후 양옆으로 찢는 느낌으로 당겨 0.5초 정지(Stop & Go)!'
         },
         {
           id: 1795920000002,
           date: '11/25 (3회차 PT · 어깨)',
           part: '어깨·팔',
-          exercise: '💥 측면 어깨 3단 각도 콤보 사레레 (연속 40회 지옥 루틴!)',
-          setting: '아파트 덤벨존 벤치: 3~4kg(적응 시 5kg) × [숙여 20회 → 15도 세워 10회 → 정자세 10회] × 3세트',
-          cue: '[트레이너 핵심] 위로 드는 게 아니라 손등·새끼손가락 쪽으로 옆벽을 민다는 느낌! ① 상체 깊게 숙이고 가슴 살짝 내밀어 옆으로 짧게 20회 → 쉬지 않고 ② 상체 15도만 세워 10회 → ③ 상체 완전히 세우고 멀리 던지듯 10회 연속 마감!'
+          gym: 'both',
+          exercise: '③ 시티드 덤벨 3단 각도 사레레 (연속 40회 지옥 콤보!)',
+          setting: '정규: 5kg / 아파트 혼자: 3~4kg × [숙여 20회 → 세워 하단 10회 → 견갑면 풀 10회] × 3세트',
+          ptSetting: '정규 헬스장: 덤벨존 벤치 · 5kg(적응 전 3~4kg) × [20+10+10 = 40회 연속] × 3세트',
+          aptSetting: '아파트 헬스장: 검은 바닥 덤벨존 벤치 · 3~4kg × [20+10+10 = 40회 연속] × 3세트 (100% 동일!)',
+          cue: '[프레임 정밀해독] 위로 드는 게 아니라 손등·새끼손가락으로 옆벽을 민다는 느낌! ① 배가 허벅지 닿게 숙이고 허벅지 옆에서 낮게 15~25°만 툭툭 20회 → ② 쉬지 않고 상체 세워 하단 15% 구간 짧게 10회 → ③ 정자세에서 30° 앞 대각선(견갑면 Y자)으로 멀리 던지듯 10회!'
         },
         {
           id: 1795920000003,
           date: '11/25 (3회차 PT · 어깨)',
           part: '어깨·팔',
-          exercise: '📐 전면·전체 어깨 수직 프레스 (OHP → 아파트 숄더프레스 머신)',
-          setting: '아파트: 숄더 프레스 머신 15kg × 12~15회 × 4세트 (L5-S1 허리 보호)',
-          cue: '[트레이너 핵심] 웨이트는 중력 운동! 팔꿈치가 항상 손잡이 바로 아래 일직선상에 있게 두고, 앞뒤로 흔들리지 않게 완벽한 수직 일자로 밀고 수직으로 내리기! (서서 바벨 OHP 대신 머신에 등 대고 하면 허리 부담 0%)'
+          gym: 'both',
+          exercise: '④ 수직 어깨 프레스 (정규: 바벨 OHP ↔ 아파트: 숄더 프레스 머신)',
+          setting: '정규: 파워랙 빈 봉 OHP / 아파트: 숄더 프레스 머신 15kg × 12~15회 × 4세트',
+          ptSetting: '정규 헬스장: 파워랙 스탠딩 바벨 OHP (빈 봉 20kg · 전완 수직 · 12~15회 × 4세트)',
+          aptSetting: '아파트 헬스장: 나무바닥 숄더 프레스 머신 15kg × 12~15회 × 4세트 (L5-S1 허리 보호!)',
+          cue: '[프레임·음성 정밀해독] 웨이트는 중력 운동! 전완근 바닥 90° 수직 · 팔꿈치가 항상 바/손잡이 바로 아래! 바를 앞으로 피하지 말고 완벽한 수직 일자로만 밀고, 정수리 지나면 가슴·고개만 앞으로 쏙 들어가기! (아파트에선 머신 등받이 밀착으로 허리 부담 0%)'
         },
         {
           id: 1795519100001,
@@ -934,7 +976,7 @@
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [],
-      activeTab: 'courseA',
+      activeTab: 'ptNotes',
       courses: {
         courseA: [
           {
@@ -1448,8 +1490,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) 3회차 PT 어깨 영상 8개 분석 큐잉을 PT노트에 자동 반영
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayShoulderPtNotesV2)) {
+      // 27일차(2026-11-29 일) PT노트 [PT 헬스장 / 아파트 헬스장] 2-탭 & 어깨 영상 8개 정밀 해독 반영
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayPtAptDualTabV3)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
@@ -2409,6 +2451,12 @@
       });
     }
 
+    function switchPtGymMode(mode) {
+      state.ptGymMode = mode;
+      renderPtNotes();
+      localStorage.setItem('slim76MobileAppV1', JSON.stringify(state));
+    }
+
     function filterPtPart(part) {
       activePtFilter = part;
       ['전체', '등', '가슴', '하체', '어깨·팔', '코어·자세'].forEach(p => {
@@ -2450,6 +2498,7 @@
         id: Date.now(),
         date: `${dateStr} (${state.ptSessionsDone || 1}회차)`,
         part: selectedPtPart,
+        gym: state.ptGymMode || 'both',
         exercise: exercise || `${selectedPtPart} PT 수업 메모`,
         setting: setting || '세팅 메모 없음',
         cue: cue || '트레이너 폼 교정 완료'
@@ -2480,10 +2529,33 @@
       if (countEl) countEl.textContent = done;
       if (barEl) barEl.style.width = Math.max(4, Math.min(100, (done / 16) * 100)) + '%';
 
+      const gymMode = state.ptGymMode || 'pt';
+      const btnPt = document.getElementById('ptGymMode-pt');
+      const btnApt = document.getElementById('ptGymMode-apt');
+      const hintEl = document.getElementById('ptGymModeHint');
+      if (btnPt && btnApt) {
+        if (gymMode === 'pt') {
+          btnPt.className = 'py-2 rounded-xl text-xs font-black bg-violet-600 text-white shadow transition';
+          btnApt.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 transition';
+          if (hintEl) {
+            hintEl.className = 'text-[11px] text-violet-200 bg-violet-950/40 border border-violet-500/30 rounded-xl px-2.5 py-1.5 font-semibold';
+            hintEl.textContent = '🏋️ 정규 PT 헬스장(케이블·파워랙·머신 풀버전) 기준 트레이너 정밀 큐잉 표시 중!';
+          }
+        } else {
+          btnApt.className = 'py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 shadow transition';
+          btnPt.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 transition';
+          if (hintEl) {
+            hintEl.className = 'text-[11px] text-emerald-200 bg-emerald-950/40 border border-emerald-500/30 rounded-xl px-2.5 py-1.5 font-semibold';
+            hintEl.textContent = '🏢 아파트 헬스장 보유 기구(펙덱·시티드로우·덤벨존·숄더프레스) 1:1 대체 루틴 표시 중!';
+          }
+        }
+      }
+
       const notes = Array.isArray(state.ptNotes) ? state.ptNotes : [];
-      const filtered = activePtFilter === '전체' ? notes : notes.filter(n => n.part === activePtFilter);
+      const gymFiltered = notes.filter(n => !n.gym || n.gym === 'both' || n.gym === gymMode);
+      const filtered = activePtFilter === '전체' ? gymFiltered : gymFiltered.filter(n => n.part === activePtFilter);
       const badgeEl = document.getElementById('ptNotesCountBadge');
-      if (badgeEl) badgeEl.textContent = `총 ${filtered.length}개`;
+      if (badgeEl) badgeEl.textContent = `${gymMode === 'pt' ? '🏋️ PT' : '🏢 아파트'} ${filtered.length}개`;
 
       const listEl = document.getElementById('ptNotesList');
       if (!listEl) return;
@@ -2500,12 +2572,20 @@
         '코어·자세': 'bg-sky-500/20 text-sky-300 border-sky-500/40'
       };
 
-      listEl.innerHTML = filtered.map(n => `
+      listEl.innerHTML = filtered.map(n => {
+        const displaySetting = gymMode === 'apt' ? (n.aptSetting || n.setting) : (n.ptSetting || n.setting);
+        const gymBadge = n.gym === 'pt'
+          ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-violet-500/20 text-violet-300 border border-violet-500/30">🏋️ 정규전용</span>'
+          : (n.gym === 'apt'
+            ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">🏢 아파트대체</span>'
+            : '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-500/30">공통</span>');
+        return `
         <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-3 space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${partColorMap[n.part] || 'bg-violet-500/20 text-violet-300 border-violet-500/40'}">${n.part}</span>
+                ${gymBadge}
                 <span class="text-[10px] text-slate-400 font-semibold">${n.date}</span>
               </div>
               <div class="text-xs font-extrabold text-white">${n.exercise}</div>
@@ -2513,13 +2593,14 @@
             <button onclick="deletePtNote(${n.id})" class="shrink-0 text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-1 rounded-lg active:scale-95">삭제</button>
           </div>
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1.5 text-[11px] text-emerald-300 font-bold">
-            ⚙️ 세팅: ${n.setting}
+            ⚙️ 세팅: ${displaySetting}
           </div>
           <div class="text-xs text-slate-200 leading-relaxed bg-violet-950/30 border border-violet-500/20 rounded-xl px-2.5 py-2">
             💡 ${n.cue}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function switchTab(tabName, shouldSync = false) {
