@@ -768,7 +768,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-11-28',
+      lastDateKey: '2026-11-29',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -865,7 +865,8 @@
       day26SaturdayResetAfterFriLegsV1: true,
       day26SaturdayMeals2085V1: true,
       day26SaturdayMeals1835V2: true,
-      lastAction: '26일차(토) 식단 정정 완료 🏆 총 1,835kcal · 단백질 108g (갈비찜 절반 반영 · 휴식일에도 -265~315kcal 적자 달성!)',
+      day27SundaySoloGymInitV1: true,
+      lastAction: '27일차(일) 아파트 헬스장 혼자 운동 준비! 어제 고추바사삭 반 마리(+280kcal) 오르막걷기 30분으로 한 방에 소각 🔥',
       ptSessionsDone: 4,
       ptNotes: [
         {
@@ -903,40 +904,12 @@
       ],
       currentWeight: 93.5,
       todayWatchKcal: 0,
-      todayWatchHr: '토요일 회복·수분 리셋 데이 (5일 연속 근력 완주! 💧)',
-      waterCups: 3,
+      todayWatchHr: '일요일 혼자 헬스장 예정 (중강도 상체 + 오르막걷기 30분 🔥)',
+      waterCups: 2,
       psylliumLunch: false,
       psylliumDinner: false,
-      todayMeals: [
-        {
-          id: 1795861500003,
-          time: '오후 7:10',
-          name: '🍖 갈비찜 절반(순살 ~150g) + 🍚 현미밥 1공기 + 🥬 김치 약간',
-          kcal: 710,
-          carb: 75,
-          protein: 34,
-          fat: 30
-        },
-        {
-          id: 1795854000002,
-          time: '오후 3:30',
-          name: '🥩 돼지 목살 구이 250g (고단백 45g)',
-          kcal: 525,
-          carb: 0,
-          protein: 45,
-          fat: 37
-        },
-        {
-          id: 1795840000001,
-          time: '오전 11:30',
-          name: '🍔 버거킹 와퍼 단품 1개',
-          kcal: 600,
-          carb: 49,
-          protein: 29,
-          fat: 32
-        }
-      ],
-      activeTab: 'diet',
+      todayMeals: [],
+      activeTab: 'courseA',
       courses: {
         courseA: [
           {
@@ -1296,10 +1269,10 @@
       },
       watchRecords: [
         {
-          date: '11/28 (토) · 26일차 🏆 휴식일 적자 방어 성공! (1,835kcal · -265~315kcal)',
-          weight: '최저 93.5 kg (-2.5kg · 휴식일 적자 마감!)',
-          activeKcal: '휴식일 (소모 ~2,100~2,150kcal · 산책 20~30분 추가 시 -500kcal!)',
-          memo: '🍔 와퍼(600) + 🥩 목살 250g(525) + 🍖 갈비찜 절반·현미밥 1공기·김치 약간(710) = 최종 1,835kcal · 탄124g · 단108g · 지99g! 휴식일에도 넉넉히 적자 방어 성공! 여기서 칼마감 & 내일(일) 클린 식단으로 92kg대 정조준!'
+          date: '11/28 (토) · 26일차 🍗 휴식일 리피드 (고추바사삭 반마리 추가 · 총 2,410kcal)',
+          weight: '최저 93.5 kg (-2.5kg · 일요일 헬스장으로 즉시 소각!)',
+          activeKcal: '완전 휴식일 (소모 ~2,100~2,150kcal → +260~300kcal 소폭 흑자)',
+          memo: '🍔 와퍼(600) + 🥩 목살 250g(525) + 🍖 갈비찜 절반·현미밥(710) + 🍗 밤 굽네 고추바사삭 반마리(575kcal · 단58g) = 총 2,410kcal · 단백질 166g! 오븐구이라 타격 최소화 — 일요일 오르막걷기 30분 한 방이면 100% 상쇄!'
         },
         {
           date: '11/27 (금) · 25일차 ⚡ 5일 연속 근력(하체 빡세게) & 곱창·대창·위스키 본전 방어! 🔥',
@@ -1450,10 +1423,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 26일차(2026-11-28 토) 갈비찜 절반 반영 정정 → 최종 1,835kcal (휴식일 적자 방어!) 동기화
-      if (todayKey === '2026-11-28' && (!raw || !raw.day26SaturdayMeals1835V2)) {
+      // 27일차(2026-11-29 일) 토요일 고추바사삭 반마리 최종 반영 & 일요일 혼자 헬스장 모드 초기화
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundaySoloGymInitV1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-11-28') {
+        if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
@@ -3058,7 +3031,7 @@
       if (chartEl) {
         const points = [
           { label: '시작(11/04)', w: 96.0, highlight: false },
-          { label: '현재(26일차)', w: curW, highlight: true },
+          { label: '현재(27일차)', w: curW, highlight: true },
           { label: '80대진입', w: 89.9, highlight: false },
           { label: '최종목표', w: 76.0, highlight: false }
         ];
