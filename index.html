@@ -884,7 +884,8 @@
       day27SundayPtAptPhotosV4: true,
       day27SundayPtSetsTimerV5: true,
       day27SundayWorkoutAndDinnerV6: true,
-      lastAction: '27일차(일) 어깨 15세트 357회 완주 & 저녁 고추바사삭 반마리+소고기 등심 300g(1,295kcal · 단112g) 기록 완료 🏆🔥',
+      day27SundayFinal1695V7: true,
+      lastAction: '27일차(일) 최종 마감 🏆 어깨 15세트 357회 & 포케+고추바사삭 반마리+소고기 등심 300g = 1,695kcal · 단백질 140g (-755~1,000kcal 적자 완승!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1045,6 +1046,15 @@
           carb: 14,
           protein: 58,
           fat: 31
+        },
+        {
+          id: 1795935600000,
+          time: '오후 3:30',
+          name: '🥗 점심 포케 (야채·현미밥 보충 · 단 28g)',
+          kcal: 400,
+          carb: 42,
+          protein: 28,
+          fat: 13
         }
       ],
       activeTab: 'diet',
@@ -1407,10 +1417,10 @@
       },
       watchRecords: [
         {
-          date: '11/29 (일) · 27일차 🏆 혼자 어깨 15세트 357회 완주 & 초고단백 112g 저녁! 🔥',
-          weight: '최저 93.5 kg (-2.5kg · 토요일 치킨 완벽 청산!)',
-          activeKcal: '근력 15세트 357회 (56분 · 앱 340kcal / 유산소 포함 시 ~550+kcal)',
-          memo: '🔥 PT노트 아파트 대체 루틴 올클리어! 리버스펙덱 4세트(80회) + 시티드로우 가로 3세트(61회·막세트 15kg 증량!) + 3단 사레레 4세트(160회💥) + 숄더프레스 4세트(56회)! / 🍽️ 저녁: 굽네 고추바사삭 반마리(575) + 소고기 등심 300g(720) = 1,295kcal · 단백질 112g!!'
+          date: '11/29 (일) · 27일차 🏆 혼자 어깨 15세트 357회 & 1,695kcal · 단 140g 완승! 🔥',
+          weight: '최저 93.5 kg (-2.5kg · 토요일 치킨 3배로 청산!)',
+          activeKcal: '근력 15세트 357회 (56분 · 앱 340kcal / 총 소모 ~2,450~2,700kcal)',
+          memo: '🔥 PT노트 아파트 대체 루틴 올클리어! 리버스펙덱 4세트(80회) + 시티드로우 가로 3세트(61회·막세트 15kg 증량!) + 3단 사레레 4세트(160회💥) + 숄더프레스 4세트(56회)! / 🍽️ 최종 1,695kcal · 탄56g · 단140g · 지98g (점심 포케 400 + 저녁 굽네 반마리 575 + 소고기 등심 300g 720 · -755~1,000kcal 적자 완벽 마감!)'
         },
         {
           date: '11/28 (토) · 26일차 🍗 휴식일 리피드 (고추바사삭 반마리 추가 · 총 2,410kcal)',
@@ -1567,8 +1577,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) 어깨 15세트 357회 & 저녁 1,190kcal 동기화
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayWorkoutAndDinnerV6)) {
+      // 27일차(2026-11-29 일) 점심 포케 포함 최종 1,695kcal · 단백질 140g 동기화
+      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayFinal1695V7)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-11-29') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
