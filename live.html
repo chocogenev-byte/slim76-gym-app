@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-11-29',
+      lastDateKey: '2026-12-01',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -885,10 +885,30 @@
       day27SundayPtSetsTimerV5: true,
       day27SundayWorkoutAndDinnerV6: true,
       day27SundayFinal1695V7: true,
-      lastAction: '27일차(일) 최종 마감 🏆 어깨 15세트 357회 & 포케+고추바사삭 반마리+소고기 등심 300g = 1,695kcal · 단백질 140g (-755~1,000kcal 적자 완승!)',
+      day29TueSignielLegs370V1: true,
+      lastAction: '29일차(12/01 화) 🌊 시그니엘 부산 테크노짐 하체 11세트 370회 완주! (익스텐션90+레그프레스120+아웃타이160 🔥)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
+        {
+          id: 1796088000001,
+          date: '12/01 (PT 하체 복습)',
+          part: '하체',
+          gym: 'both',
+          img: 'images/machine_inner_thigh.jpg',
+          unit: 'kg',
+          repUnit: '회',
+          weightStep: 5,
+          sets: [
+            { weight: 35, reps: 40, done: false },
+            { weight: 35, reps: 40, done: false },
+            { weight: 35, reps: 40, done: false },
+            { weight: 35, reps: 40, done: false }
+          ],
+          exercise: '🍑 아웃타이 · 힙 어브덕션 (옆엉덩이·중둔근 고반복 40회×4)',
+          setting: '정규/아파트 동일: 35kg × 40회 × 4세트 (총 160회)',
+          cue: '[PT 핵심 자세] 등받이에 기대지 말고 상체를 앞으로 15~20° 살짝 숙인 채 무릎으로 바깥쪽 패드 밀어내기! 옆엉덩이(중둔근)에 자극이 2배로 꽂히면서 오리궁뎅이(골반)·발목 입스·허리(L5-S1) 안정화까지 한 번에 잡힘!'
+        },
         {
           id: 1795920000004,
           date: '11/25 (3회차 PT · 어깨)',
@@ -1023,41 +1043,13 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 340,
-      todayWatchHr: '어깨 15세트 357회 완료! (3단 사레레 4세트 160회 💥)',
-      waterCups: 5,
+      todayWatchKcal: 280,
+      todayWatchHr: '시그니엘 부산 하체 11세트 370회 완주! 🌊🔥',
+      waterCups: 3,
       psylliumLunch: false,
       psylliumDinner: false,
-      todayMeals: [
-        {
-          id: 1795946900002,
-          time: '오후 7:05',
-          name: '🥩 소고기 등심 300g (구이 · 단 54g)',
-          kcal: 720,
-          carb: 0,
-          protein: 54,
-          fat: 54
-        },
-        {
-          id: 1795946900001,
-          time: '오후 7:05',
-          name: '🍗 굽네 고추바사삭 반 마리 (오븐구이 · 단 58g)',
-          kcal: 575,
-          carb: 14,
-          protein: 58,
-          fat: 31
-        },
-        {
-          id: 1795935600000,
-          time: '오후 3:30',
-          name: '🥗 점심 포케 (야채·현미밥 보충 · 단 28g)',
-          kcal: 400,
-          carb: 42,
-          protein: 28,
-          fat: 13
-        }
-      ],
-      activeTab: 'diet',
+      todayMeals: [],
+      activeTab: 'records',
       courses: {
         courseA: [
           {
@@ -1417,6 +1409,12 @@
       },
       watchRecords: [
         {
+          date: '12/01 (화) · 29일차 🌊 시그니엘 부산 테크노짐 하체 11세트 370회 완주! 🔥',
+          weight: '최저 93.5 kg (-2.5kg · 12월 첫날 아침 하체 돌파!)',
+          activeKcal: '활동 ~280 kcal (하체 3종 11세트 370회 고반복 폭격!)',
+          memo: '🌊 호캉스 아침 테크노짐 하체 올클리어! 레그 익스텐션 3세트(90회) + 시티드 레그 프레스 50kg 4세트(120회) + 아웃타이(힙 어브덕션) 4세트(160회!) = 총 11세트 370회 완주!!'
+        },
+        {
           date: '11/29 (일) · 27일차 🏆 혼자 어깨 15세트 357회 & 1,695kcal · 단 140g 완승! 🔥',
           weight: '최저 93.5 kg (-2.5kg · 토요일 치킨 3배로 청산!)',
           activeKcal: '근력 15세트 357회 (56분 · 앱 340kcal / 총 소모 ~2,450~2,700kcal)',
@@ -1577,10 +1575,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 27일차(2026-11-29 일) 점심 포케 포함 최종 1,695kcal · 단백질 140g 동기화
-      if (todayKey === '2026-11-29' && (!raw || !raw.day27SundayFinal1695V7)) {
+      // 29일차(2026-12-01 화) 시그니엘 부산 테크노짐 하체 11세트 370회 & 아웃타이 PT노트 반영
+      if (todayKey === '2026-12-01' && (!raw || !raw.day29TueSignielLegs370V1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-11-29') {
+        if (raw && raw.lastDateKey === '2026-12-01') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
@@ -1588,7 +1586,7 @@
               if (!existingIds.has(m.id)) fresh.todayMeals.unshift(m);
             });
           }
-          if (raw.todayWatchKcal && raw.todayWatchKcal > 0) fresh.todayWatchKcal = raw.todayWatchKcal;
+          if (raw.todayWatchKcal && raw.todayWatchKcal > fresh.todayWatchKcal) fresh.todayWatchKcal = raw.todayWatchKcal;
         }
         if (raw && Array.isArray(raw.ptNotes) && raw.ptNotes.length > 0) {
           const existingNoteIds = new Set(fresh.ptNotes.map(n => n.id));
@@ -3373,7 +3371,7 @@
       if (chartEl) {
         const points = [
           { label: '시작(11/04)', w: 96.0, highlight: false },
-          { label: '현재(27일차)', w: curW, highlight: true },
+          { label: '현재(29일차)', w: curW, highlight: true },
           { label: '80대진입', w: 89.9, highlight: false },
           { label: '최종목표', w: 76.0, highlight: false }
         ];
