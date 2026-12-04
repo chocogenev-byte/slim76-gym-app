@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-12-01',
+      lastDateKey: '2026-12-04',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -886,7 +886,8 @@
       day27SundayWorkoutAndDinnerV6: true,
       day27SundayFinal1695V7: true,
       day29TueSignielLegs370V1: true,
-      lastAction: '29일차(12/01 화) 🌊 시그니엘 부산 테크노짐 하체 11세트 370회 완주! (익스텐션90+레그프레스120+아웃타이160 🔥)',
+      day32FriLunchTakefit995V1: true,
+      lastAction: '32일차(12/04 금) 점심 뼈해장국+테이크핏 24g 딸기맛 = 995kcal · 단백질 67g! 저녁 550~650kcal 고단백 마감 추천 🔥',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1043,13 +1044,32 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 280,
-      todayWatchHr: '시그니엘 부산 하체 11세트 370회 완주! 🌊🔥',
-      waterCups: 3,
+      todayWatchKcal: 0,
+      todayWatchHr: '32일차(금) 기록 대기',
+      waterCups: 4,
       psylliumLunch: false,
       psylliumDinner: false,
-      todayMeals: [],
-      activeTab: 'records',
+      todayMeals: [
+        {
+          id: 1796369000002,
+          time: '오후 4:20',
+          name: '🍓 테이크핏 24g 딸기맛 (250ml · 고단백 24g!)',
+          kcal: 125,
+          carb: 3,
+          protein: 24,
+          fat: 2
+        },
+        {
+          id: 1796356000001,
+          time: '오후 1:00',
+          name: '🍲 뼈해장국 + 공기밥 1공기 (등뼈 고기·우거지 · 단 43g)',
+          kcal: 870,
+          carb: 81,
+          protein: 43,
+          fat: 36
+        }
+      ],
+      activeTab: 'diet',
       courses: {
         courseA: [
           {
@@ -1575,10 +1595,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 29일차(2026-12-01 화) 시그니엘 부산 테크노짐 하체 11세트 370회 & 아웃타이 PT노트 반영
-      if (todayKey === '2026-12-01' && (!raw || !raw.day29TueSignielLegs370V1)) {
+      // 32일차(2026-12-04 금) 점심 뼈해장국+테이크핏 24g(995kcal · 단67g) 동기화
+      if (todayKey === '2026-12-04' && (!raw || !raw.day32FriLunchTakefit995V1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-12-01') {
+        if (raw && raw.lastDateKey === '2026-12-04') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
@@ -1586,7 +1606,7 @@
               if (!existingIds.has(m.id)) fresh.todayMeals.unshift(m);
             });
           }
-          if (raw.todayWatchKcal && raw.todayWatchKcal > fresh.todayWatchKcal) fresh.todayWatchKcal = raw.todayWatchKcal;
+          if (raw.todayWatchKcal && raw.todayWatchKcal > 0) fresh.todayWatchKcal = raw.todayWatchKcal;
         }
         if (raw && Array.isArray(raw.ptNotes) && raw.ptNotes.length > 0) {
           const existingNoteIds = new Set(fresh.ptNotes.map(n => n.id));
@@ -3371,7 +3391,7 @@
       if (chartEl) {
         const points = [
           { label: '시작(11/04)', w: 96.0, highlight: false },
-          { label: '현재(29일차)', w: curW, highlight: true },
+          { label: '현재(32일차)', w: curW, highlight: true },
           { label: '80대진입', w: 89.9, highlight: false },
           { label: '최종목표', w: 76.0, highlight: false }
         ];
