@@ -888,7 +888,8 @@
       day29TueSignielLegs370V1: true,
       day32FriLunchTakefit995V1: true,
       day33SatFitbit10DaySyncV1: true,
-      lastAction: '33일차(12/05 토) ⌚ 핏빗 에어 재연결 & 10일 치 자동 수신 완료! HRV 38.4ms · 수면심박 55BPM 역대 최상 컨디션 🔥',
+      day33SatMeals548V2: true,
+      lastAction: '33일차(12/05 토) 현재 누적 548kcal · 단37g (커피2+멜팅머쉬룸치킨샌드위치+맥반석계란2) — 지금 디저트 1개 먹어도 여유 넉넉! 🍰',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1047,11 +1048,39 @@
       currentWeight: 93.5,
       todayWatchKcal: 0,
       todayWatchHr: '토요일 회복 데이 (HRV 38.4ms · 수면심박 55BPM 최상! 🚴 자전거 20분 예정)',
-      waterCups: 3,
+      waterCups: 4,
       psylliumLunch: false,
       psylliumDinner: false,
-      todayMeals: [],
-      activeTab: 'records',
+      todayMeals: [
+        {
+          id: 1796448900003,
+          time: '오후 1:30',
+          name: '🥚 맥반석 구운계란 2개 (단 13g)',
+          kcal: 150,
+          carb: 2,
+          protein: 13,
+          fat: 10
+        },
+        {
+          id: 1796442000002,
+          time: '오전 11:30',
+          name: '🥪 치킨&머쉬룸 멜팅 치즈 샌드위치 (단 24g)',
+          kcal: 378,
+          carb: 38,
+          protein: 24,
+          fat: 14
+        },
+        {
+          id: 1796432000001,
+          time: '오전 9:00',
+          name: '☕ 아메리카노 2잔',
+          kcal: 20,
+          carb: 2,
+          protein: 0,
+          fat: 0
+        }
+      ],
+      activeTab: 'diet',
       courses: {
         courseA: [
           {
@@ -1607,8 +1636,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 33일차(2026-12-05 토) 핏빗 에어 10일 치 실측 데이터 일괄 반영
-      if (todayKey === '2026-12-05' && (!raw || !raw.day33SatFitbit10DaySyncV1)) {
+      // 33일차(2026-12-05 토) 현재 식단 548kcal(커피2+멜팅머쉬룸샌드위치+맥반석계란2) 반영
+      if (todayKey === '2026-12-05' && (!raw || !raw.day33SatMeals548V2)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-05') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
