@@ -889,7 +889,8 @@
       day32FriLunchTakefit995V1: true,
       day33SatFitbit10DaySyncV1: true,
       day33SatMeals548V2: true,
-      lastAction: '33일차(12/05 토) 현재 누적 548kcal · 단37g (커피2+멜팅머쉬룸치킨샌드위치+맥반석계란2) — 지금 디저트 1개 먹어도 여유 넉넉! 🍰',
+      day33SatFinalKiyoung1948V3: true,
+      lastAction: '33일차(12/05 토) 최종 마감 🏆 자전거 25분 + 기영이 숯불순살(사리X) = 1,948kcal · 단백질 145g (-450kcal 적자 완승!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1046,12 +1047,21 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 0,
-      todayWatchHr: '토요일 회복 데이 (HRV 38.4ms · 수면심박 55BPM 최상! 🚴 자전거 20분 예정)',
-      waterCups: 4,
+      todayWatchKcal: 240,
+      todayWatchHr: '실내자전거 25분 완료! (HRV 38.4ms · 수면심박 55BPM 🔥)',
+      waterCups: 6,
       psylliumLunch: false,
-      psylliumDinner: false,
+      psylliumDinner: true,
       todayMeals: [
+        {
+          id: 1796459300004,
+          time: '오후 6:00',
+          name: '🍗 기영이 숯불양념 순살 1마리 (사리·치밥 X · 단 108g)',
+          kcal: 1400,
+          carb: 42,
+          protein: 108,
+          fat: 88
+        },
         {
           id: 1796448900003,
           time: '오후 1:30',
@@ -1440,10 +1450,10 @@
       },
       watchRecords: [
         {
-          date: '12/05 (토) · 33일차 🛌 회복일 & 핏빗 에어 10일 치 연동 완료! (HRV 38.4ms 💥)',
-          weight: '최저 93.5 kg (-2.5kg · 수면심박 55BPM 역대 최저!)',
-          activeKcal: '회복일 · 이따 실내자전거 20분 예정 (깊은수면 98분 · HRV 38.4ms)',
-          memo: '😴 핏빗 에어 실측: 깊은 수면 98분 · REM 83분 · 깨어있음 단 12분 · HRV 38.4ms · 수면심박 55BPM(2주 전 60BPM→55BPM 심폐 체력 급상승!!)! 오늘 웨이트 쉬고 자전거 20분 후 내일(일) 어깨 출격!'
+          date: '12/05 (토) · 33일차 🏆 자전거 25분 & 기영이 숯불순살 적자 마감! (1,948kcal · -450kcal)',
+          weight: '오후 94.8 kg (크레아틴 수분+음식 포함 · 공복 환산 ~92kg 후반!)',
+          activeKcal: '실내자전거 25분 (~240kcal · 총 소모 ~2,400kcal · HRV 38.4ms · 수면심박 55BPM)',
+          memo: '🚴 웨이트 회복일 + 실내자전거 25분 완료! / 🍽️ 커피2+샌드위치+계란2(548) + 기영이 숯불양념 순살 1마리·사리X(1,400) = 최종 1,948kcal · 단백질 145g!! (-450kcal 적자 완승 · 내일(일) 아침 공복 체중 체크 & 어깨 출격!)'
         },
         {
           date: '12/04 (금) · 32일차 💪 팔 PT 51분 + 러닝머신 6분 (Fitbit 총 2,482kcal)',
@@ -1636,8 +1646,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 33일차(2026-12-05 토) 현재 식단 548kcal(커피2+멜팅머쉬룸샌드위치+맥반석계란2) 반영
-      if (todayKey === '2026-12-05' && (!raw || !raw.day33SatMeals548V2)) {
+      // 33일차(2026-12-05 토) 최종 마감 (자전거 25분 + 기영이 숯불순살 = 1,948kcal · 단145g) 반영
+      if (todayKey === '2026-12-05' && (!raw || !raw.day33SatFinalKiyoung1948V3)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-05') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
