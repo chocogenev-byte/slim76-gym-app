@@ -892,7 +892,8 @@
       day33SatFinalKiyoung1948V3: true,
       day34SunShoulderCableFacePullV1: true,
       day34SunFinalMeals1680V2: true,
-      lastAction: '34일차(12/06 일) 완벽 마감 🔥 어깨+러닝 599kcal + 식단 1,680kcal · 단백질 107g (-1,100kcal+ 적자 완승!)',
+      day34SunFinalTakefit1805V3: true,
+      lastAction: '34일차(12/06 일) 완벽 마감 🏆 어깨+러닝 599kcal + 식단 1,805kcal · 단백질 131g (-1,000kcal 적자 완승!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1039,6 +1040,15 @@
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
+        {
+          id: 1796551100005,
+          time: '오후 6:59',
+          name: '🍓 테이크핏 맥스 1팩 추가 (단 24g)',
+          kcal: 125,
+          carb: 6,
+          protein: 24,
+          fat: 1
+        },
         {
           id: 1796550800004,
           time: '오후 6:30',
@@ -1436,10 +1446,10 @@
       },
       watchRecords: [
         {
-          date: '12/06 (일) · 34일차 🔥 어깨+러닝 66분(599kcal) & 식단 1,680kcal (-1,100kcal+ 적자 마감!)',
+          date: '12/06 (일) · 34일차 🏆 어깨+러닝 66분(599kcal) & 식단 1,805kcal · 단 131g (-1,000kcal 적자 마감!)',
           weight: '체중 대기 (운동 전 크레아틴 5g · 엡솜솔트 반신욕 완료)',
           activeKcal: '총 599 kcal (어깨 근력 40분 304kcal·118BPM + 워밍업 5분 58kcal + 마무리 유산소 20분 237kcal·141BPM · 수면 6h45m)',
-          memo: '🏋️ 케이블 페이스풀(아파트 로프/D-핸들 2개) 정식 전환 + 어깨 40분 고밀도 + 러닝 20분(141BPM)! / 🍽️ 최종 1,680kcal · 단 107g · 탄 118g · 지 86g (닭다리살포케 510 + 테이크핏맥스 딸기 125 + 꽃등심 250g 740 + 발아현미밥 305 · 오후 7시 전 조기 마감!)'
+          memo: '🏋️ 케이블 페이스풀(아파트 로프/D-핸들 2개) 정식 전환 + 어깨 40분 고밀도 + 러닝 20분(141BPM)! / 🍽️ 최종 1,805kcal · 단 131g · 탄 124g · 지 87g (닭다리살포케 510 + 테이크핏맥스×2 250 + 꽃등심 250g 740 + 발아현미밥 305 · 오후 7시 완벽 마감!)'
         },
         {
           date: '12/05 (토) · 33일차 🏆 자전거 25분 & 기영이 숯불순살 적자 마감! (1,948kcal · -450kcal)',
@@ -1638,8 +1648,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 34일차(2026-12-06 일) 최종 식단(1,680kcal · 단107g) + 케이블 페이스풀 전환 + 599kcal 반영
-      if (todayKey === '2026-12-06' && (!raw || !raw.day34SunFinalMeals1680V2)) {
+      // 34일차(2026-12-06 일) 최종 마감 (테이크핏 1팩 추가 → 1,805kcal · 단131g) + 599kcal 반영
+      if (todayKey === '2026-12-06' && (!raw || !raw.day34SunFinalTakefit1805V3)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-06') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
