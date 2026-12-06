@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-12-05',
+      lastDateKey: '2026-12-06',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -890,7 +890,8 @@
       day33SatFitbit10DaySyncV1: true,
       day33SatMeals548V2: true,
       day33SatFinalKiyoung1948V3: true,
-      lastAction: '33일차(12/05 토) 최종 마감 🏆 자전거 25분 + 기영이 숯불순살(사리X) = 1,948kcal · 단백질 145g (-450kcal 적자 완승!)',
+      day34SunShoulderCableFacePullV1: true,
+      lastAction: '34일차(12/06 일) 어깨 + 유산소 66분 599kcal 완료! 🔥 (케이블 페이스풀 정식 전환 · 어깨근력 40분 304kcal · 유산소 25분 295kcal)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -917,7 +918,7 @@
           id: 1795920000004,
           date: '11/25 (3회차 PT · 어깨)',
           part: '어깨·팔',
-          gym: 'pt',
+          gym: 'both',
           unit: 'kg',
           repUnit: '회',
           weightStep: 5,
@@ -928,7 +929,9 @@
             { weight: 10, reps: 30, done: false }
           ],
           exercise: '① 케이블 페이스 풀 (후면 어깨 1 · Stop & Go 30회)',
-          setting: '정규 헬스장: 케이블 눈·이마 높이 + D-핸들 · 양발 나란히 몸 뒤로 15~20° 기대기 · 30회 × 4세트',
+          setting: '정규/아파트 동일: 케이블 눈·이마 높이 · 로프 or D-핸들 2개 합체 · 30회 × 4세트',
+          ptSetting: '정규 헬스장: 케이블 눈·이마 높이 + D-핸들 2개 · 양발 나란히 몸 뒤로 15~20° 기대기 · 30회 × 4세트',
+          aptSetting: '아파트 헬스장: 케이블 머신 눈·이마 높이 · 왼쪽 거치대 검은 로프 or D-핸들 2개 합체 · 위에서 2~3칸 저중량 × 30회 × 4세트',
           cue: '[프레임·음성 정밀해독] 2·3·4번 손가락에 가볍게 걸고 앞으로 뻗을 때 날개뼈까지 쭉 빼서 최대 스트레칭! 당길 땐 팔꿈치를 귀 높이로 벌려 "양옆으로 찢어서 코에 맞히는 느낌(백스핀 엘보우)"으로 0.5초 정지(Stop & Go)!'
         },
         {
@@ -951,24 +954,6 @@
           ptSetting: '정규 헬스장: 뉴텍 펙덱 머신 반대로 앉아 가슴 밀착 · 썸리스 오픈 그립 · 30회 × 4세트',
           aptSetting: '아파트 헬스장: 사진 속 나무바닥 KAIROS 펙덱 머신에 가슴 대고 반대로 앉기 · 10~15kg × 20~30회 × 4세트',
           cue: '[초핵심 교정!] 팔을 등 뒤까지 확 젖히면 등·승모근이 다 가져감! ① 앞으로 최대한 쭉 늘린 뒤 ② 엄지 뺀 손날(새끼손가락 쪽)로 옆·뒤를 때리듯 겨우 20~30cm만 짧게 밀기 ③ "올 때 말고 갈 때(돌아오며 버티는 네거티브)" 천천히!'
-        },
-        {
-          id: 1795920000005,
-          date: '11/25 (3회차 PT · 어깨)',
-          part: '어깨·팔',
-          gym: 'apt',
-          img: 'images/machine_seated_row.jpg',
-          unit: 'kg',
-          repUnit: '회',
-          weightStep: 2.5,
-          sets: [
-            { weight: 10, reps: 20, done: false },
-            { weight: 10, reps: 20, done: false },
-            { weight: 10, reps: 20, done: false }
-          ],
-          exercise: '②-B 시티드 로우 바깥 가로 그립 (아파트 케이블 페이스풀 대체!)',
-          setting: '아파트 헬스장: 사진 속 검은 바닥 시티드 로우 · 바깥쪽 가로 손잡이 10kg × 20회 × 3세트',
-          cue: '[아파트 전용 대체] 아파트엔 케이블이 없으니 시티드 로우 가로 그립으로 페이스풀 대체! 어깨 뚜둑 방지(세로 그립 X) + 가슴 패드 밀착 후 양옆으로 찢는 느낌으로 당겨 0.5초 정지(Stop & Go)!'
         },
         {
           id: 1795920000002,
@@ -1047,49 +1032,12 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 240,
-      todayWatchHr: '실내자전거 25분 완료! (HRV 38.4ms · 수면심박 55BPM 🔥)',
-      waterCups: 6,
+      todayWatchKcal: 599,
+      todayWatchHr: '어깨 근력 40분(304kcal·118BPM) + 유산소 25분(295kcal·141BPM) · 총 599kcal 🔥',
+      waterCups: 4,
       psylliumLunch: false,
-      psylliumDinner: true,
-      todayMeals: [
-        {
-          id: 1796459300004,
-          time: '오후 6:00',
-          name: '🍗 기영이 숯불양념 순살 1마리 (사리·치밥 X · 단 108g)',
-          kcal: 1400,
-          carb: 42,
-          protein: 108,
-          fat: 88
-        },
-        {
-          id: 1796448900003,
-          time: '오후 1:30',
-          name: '🥚 맥반석 구운계란 2개 (단 13g)',
-          kcal: 150,
-          carb: 2,
-          protein: 13,
-          fat: 10
-        },
-        {
-          id: 1796442000002,
-          time: '오전 11:30',
-          name: '🥪 치킨&머쉬룸 멜팅 치즈 샌드위치 (단 24g)',
-          kcal: 378,
-          carb: 38,
-          protein: 24,
-          fat: 14
-        },
-        {
-          id: 1796432000001,
-          time: '오전 9:00',
-          name: '☕ 아메리카노 2잔',
-          kcal: 20,
-          carb: 2,
-          protein: 0,
-          fat: 0
-        }
-      ],
+      psylliumDinner: false,
+      todayMeals: [],
       activeTab: 'diet',
       courses: {
         courseA: [
@@ -1450,6 +1398,12 @@
       },
       watchRecords: [
         {
+          date: '12/06 (일) · 34일차 🔥 아파트 어깨(케이블 페이스풀 정식 전환!) + 유산소 66분 · 599kcal',
+          weight: '체중 대기 (운동 전 크레아틴 5g 복용 · 엡솜솔트 반신욕 회복)',
+          activeKcal: '총 599 kcal (어깨 근력 40분 304kcal·118BPM + 워밍업 5분 58kcal + 마무리 유산소 20분 237kcal·141BPM · 수면 6h45m)',
+          memo: '시티드 로우 대체 졸업 → 아파트 케이블 페이스풀(로프/D-핸들 2개) 정식 전환! 어깨 40분 고밀도 + 마무리 141BPM 유산소 20분(1.68km) 완료 · 이번 주 하체2·등1·팔1·어깨1 5분할 밸런스 100% 완성!'
+        },
+        {
           date: '12/05 (토) · 33일차 🏆 자전거 25분 & 기영이 숯불순살 적자 마감! (1,948kcal · -450kcal)',
           weight: '오후 94.8 kg (크레아틴 수분+음식 포함 · 공복 환산 ~92kg 후반!)',
           activeKcal: '실내자전거 25분 (~240kcal · 총 소모 ~2,400kcal · HRV 38.4ms · 수면심박 55BPM)',
@@ -1646,10 +1600,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 33일차(2026-12-05 토) 최종 마감 (자전거 25분 + 기영이 숯불순살 = 1,948kcal · 단145g) 반영
-      if (todayKey === '2026-12-05' && (!raw || !raw.day33SatFinalKiyoung1948V3)) {
+      // 34일차(2026-12-06 일) 아파트 케이블 페이스풀 정식 전환 + 어깨 66분 599kcal(Fitbit Air 실측) 반영
+      if (todayKey === '2026-12-06' && (!raw || !raw.day34SunShoulderCableFacePullV1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-12-05') {
+        if (raw && raw.lastDateKey === '2026-12-06') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
@@ -1657,12 +1611,13 @@
               if (!existingIds.has(m.id)) fresh.todayMeals.unshift(m);
             });
           }
-          if (raw.todayWatchKcal && raw.todayWatchKcal > 0) fresh.todayWatchKcal = raw.todayWatchKcal;
+          if (raw.todayWatchKcal && raw.todayWatchKcal > fresh.todayWatchKcal) fresh.todayWatchKcal = raw.todayWatchKcal;
         }
         if (raw && Array.isArray(raw.ptNotes) && raw.ptNotes.length > 0) {
           const existingNoteIds = new Set(fresh.ptNotes.map(n => n.id));
           raw.ptNotes.forEach(n => {
-            if (!existingNoteIds.has(n.id)) fresh.ptNotes.push(n);
+            // 구 시티드 로우(페이스풀 대체) 노트는 정식 케이블 페이스풀 전환으로 제거
+            if (n.id !== 1795920000005 && !existingNoteIds.has(n.id)) fresh.ptNotes.push(n);
           });
         }
         if (raw && typeof raw.ptSessionsDone === 'number') fresh.ptSessionsDone = Math.max(raw.ptSessionsDone, fresh.ptSessionsDone);
