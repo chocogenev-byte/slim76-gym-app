@@ -894,7 +894,8 @@
       day34SunFinalMeals1680V2: true,
       day34SunFinalTakefit1805V3: true,
       day35MonPtLegs716Poke625V1: true,
-      lastAction: '35일차(12/07 월) 하체 PT 716kcal 역대급 🔥 + 1끼 포케·단백질음료 625kcal (단 58g · 지 15g) 완료!',
+      day35MonFinalBeef400Rice1690V2: true,
+      lastAction: '35일차(12/07 월) 최종 마감 🏆 하체 PT 716kcal + 안심·부채살400g·현미밥 = 1,690kcal · 단 146g (-1,200kcal 적자 완승!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1037,10 +1038,37 @@
       currentWeight: 93.5,
       todayWatchKcal: 716,
       todayWatchHr: '하체 PT 75분(663kcal·122BPM) + 워밍업 5분(53kcal) · 총 716kcal 🔥 (수면 7h32m)',
-      waterCups: 5,
+      waterCups: 7,
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
+        {
+          id: 1796643800005,
+          time: '오후 8:10',
+          name: '🍚 햇반 발아현미밥 210g (탄 66g)',
+          kcal: 305,
+          carb: 66,
+          protein: 6,
+          fat: 2
+        },
+        {
+          id: 1796643800004,
+          time: '오후 8:10',
+          name: '🥩 한우 1등급 부채살 200g (단 40g)',
+          kcal: 400,
+          carb: 0,
+          protein: 40,
+          fat: 26
+        },
+        {
+          id: 1796643800003,
+          time: '오후 8:10',
+          name: '🥩 한우 1등급 안심 200g (단 42g)',
+          kcal: 360,
+          carb: 0,
+          protein: 42,
+          fat: 21
+        },
         {
           id: 1796631100002,
           time: '오후 5:00',
@@ -1420,10 +1448,10 @@
       },
       watchRecords: [
         {
-          date: '12/07 (월) · 35일차 🔥 하체 PT 75분 역대급 716kcal! + 틸라피아포케·단백질음료 625kcal 진행 중',
-          weight: '89.9kg 돌파 2주 평일 1,450~1,550kcal 모드 1일차',
+          date: '12/07 (월) · 35일차 🏆 하체 PT 75분 역대급 716kcal & 식단 1,690kcal · 단 146g (-1,200kcal 적자 마감!)',
+          weight: '89.9kg 돌파 주간 1일차 완승 (내일 아침 공복 체중 측정 예정)',
           activeKcal: '총 716 kcal (하체 PT 75m42s 663kcal·122BPM + 워밍업 러닝 5m 53kcal · 꿀잠 7h32m 깨어있음 8분!)',
-          memo: '🏋️ 월요일 하체 PT 역대급 소모(716kcal)! / 🍽️ 1끼(오후 4:30~5:00): 틸라피아 포케(500) + 단백질 음료(125) = 625kcal · 단 58g · 지 15g! 저녁 예산 850~920kcal 남음!'
+          memo: '🏋️ 월요일 하체 PT 역대급 716kcal 완주! / 🍽️ 최종 1,690kcal · 단 146g · 탄 124g · 지 64g (틸라피아포케 500 + 단백질음료 125 + 한우 안심200g 360 + 부채살200g 400 + 발아현미밥 305 · 오후 8시 반 깔끔 마감!)'
         },
         {
           date: '12/06 (일) · 34일차 🏆 어깨+러닝 66분(599kcal) & 식단 1,805kcal · 단 131g (-1,000kcal 적자 마감!)',
@@ -1628,8 +1656,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 35일차(2026-12-07 월) 하체 PT 716kcal + 1끼 포케·단백질음료 625kcal 반영
-      if (todayKey === '2026-12-07' && (!raw || !raw.day35MonPtLegs716Poke625V1)) {
+      // 35일차(2026-12-07 월) 최종 마감 (안심200+부채살200+발아현미밥 → 1,690kcal · 단146g · -1,200kcal 적자)
+      if (todayKey === '2026-12-07' && (!raw || !raw.day35MonFinalBeef400Rice1690V2)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-07') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
