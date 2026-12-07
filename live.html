@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-12-06',
+      lastDateKey: '2026-12-07',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -893,7 +893,8 @@
       day34SunShoulderCableFacePullV1: true,
       day34SunFinalMeals1680V2: true,
       day34SunFinalTakefit1805V3: true,
-      lastAction: '34일차(12/06 일) 완벽 마감 🏆 어깨+러닝 599kcal + 식단 1,805kcal · 단백질 131g (-1,000kcal 적자 완승!)',
+      day35MonPtLegs716Poke625V1: true,
+      lastAction: '35일차(12/07 월) 하체 PT 716kcal 역대급 🔥 + 1끼 포케·단백질음료 625kcal (단 58g · 지 15g) 완료!',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1034,56 +1035,29 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 599,
-      todayWatchHr: '어깨 근력 40분(304kcal·118BPM) + 유산소 25분(295kcal·141BPM) · 총 599kcal 🔥',
-      waterCups: 6,
+      todayWatchKcal: 716,
+      todayWatchHr: '하체 PT 75분(663kcal·122BPM) + 워밍업 5분(53kcal) · 총 716kcal 🔥 (수면 7h32m)',
+      waterCups: 5,
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
         {
-          id: 1796551100005,
-          time: '오후 6:59',
-          name: '🍓 테이크핏 맥스 1팩 추가 (단 24g)',
+          id: 1796631100002,
+          time: '오후 5:00',
+          name: '🥤 단백질 음료 1팩 (단 24g)',
           kcal: 125,
           carb: 6,
           protein: 24,
           fat: 1
         },
         {
-          id: 1796550800004,
-          time: '오후 6:30',
-          name: '🍚 햇반 발아현미밥 210g (탄 66g)',
-          kcal: 305,
-          carb: 66,
-          protein: 6,
-          fat: 2
-        },
-        {
-          id: 1796550800003,
-          time: '오후 6:30',
-          name: '🥩 한우 1등급 꽃등심 250g (단 45g · 지 62g)',
-          kcal: 740,
-          carb: 0,
-          protein: 45,
-          fat: 62
-        },
-        {
-          id: 1796550800002,
+          id: 1796631100001,
           time: '오후 4:30',
-          name: '🍓 테이크핏 맥스 딸기맛 250ml (단 24g)',
-          kcal: 125,
-          carb: 6,
-          protein: 24,
-          fat: 1
-        },
-        {
-          id: 1796550800001,
-          time: '오후 3:30',
-          name: '🥗 닭다리살 포케 1그릇 (단 32g)',
-          kcal: 510,
-          carb: 46,
-          protein: 32,
-          fat: 21
+          name: '🐟 틸라피아 포케 1그릇 (단 34g · 저지방)',
+          kcal: 500,
+          carb: 52,
+          protein: 34,
+          fat: 14
         }
       ],
       activeTab: 'diet',
@@ -1446,6 +1420,12 @@
       },
       watchRecords: [
         {
+          date: '12/07 (월) · 35일차 🔥 하체 PT 75분 역대급 716kcal! + 틸라피아포케·단백질음료 625kcal 진행 중',
+          weight: '89.9kg 돌파 2주 평일 1,450~1,550kcal 모드 1일차',
+          activeKcal: '총 716 kcal (하체 PT 75m42s 663kcal·122BPM + 워밍업 러닝 5m 53kcal · 꿀잠 7h32m 깨어있음 8분!)',
+          memo: '🏋️ 월요일 하체 PT 역대급 소모(716kcal)! / 🍽️ 1끼(오후 4:30~5:00): 틸라피아 포케(500) + 단백질 음료(125) = 625kcal · 단 58g · 지 15g! 저녁 예산 850~920kcal 남음!'
+        },
+        {
           date: '12/06 (일) · 34일차 🏆 어깨+러닝 66분(599kcal) & 식단 1,805kcal · 단 131g (-1,000kcal 적자 마감!)',
           weight: '체중 대기 (운동 전 크레아틴 5g · 엡솜솔트 반신욕 완료)',
           activeKcal: '총 599 kcal (어깨 근력 40분 304kcal·118BPM + 워밍업 5분 58kcal + 마무리 유산소 20분 237kcal·141BPM · 수면 6h45m)',
@@ -1648,10 +1628,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 34일차(2026-12-06 일) 최종 마감 (테이크핏 1팩 추가 → 1,805kcal · 단131g) + 599kcal 반영
-      if (todayKey === '2026-12-06' && (!raw || !raw.day34SunFinalTakefit1805V3)) {
+      // 35일차(2026-12-07 월) 하체 PT 716kcal + 1끼 포케·단백질음료 625kcal 반영
+      if (todayKey === '2026-12-07' && (!raw || !raw.day35MonPtLegs716Poke625V1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-12-06') {
+        if (raw && raw.lastDateKey === '2026-12-07') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
