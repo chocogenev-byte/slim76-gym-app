@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-12-08',
+      lastDateKey: '2026-12-09',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -897,7 +897,8 @@
       day35MonFinalBeef400Rice1690V2: true,
       day36TuePtBack676Poke460V1: true,
       day36TueCoffee2_470V2: true,
-      lastAction: '36일차(12/08 화) 등 PT+유산소 85분 676kcal 🔥 + 아메리카노 2잔·부채살 포케(470kcal · 단 36g · 지 14g) 완료!',
+      day37WedPtShoulder534Bibimbap630V1: true,
+      lastAction: '37일차(12/09 수) 어깨 PT+러닝 90분 534kcal 🔥 (3일 연속 PT 완주!) + 점심 육회·연어 비빔밥(630kcal · 단 34g)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1038,27 +1039,27 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 676,
-      todayWatchHr: '등 PT 60분(371kcal·114BPM) + 유산소 26분(305kcal·마무리 152BPM 🔥) · 총 676kcal',
+      todayWatchKcal: 534,
+      todayWatchHr: '어깨 PT 70분(292kcal·101BPM) + 러닝 20분(242kcal·마무리 138BPM 🔥) · 총 534kcal',
       waterCups: 5,
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
         {
-          id: 1796715000002,
-          time: '오후 2:00',
-          name: '🥩 부채살 포케 1그릇 (단 36g · 저지방)',
-          kcal: 450,
-          carb: 42,
-          protein: 36,
-          fat: 14
+          id: 1796806000002,
+          time: '오후 2:30',
+          name: '🐟🥩 육회·연어 비빔밥 1그릇 (단 34g · 오메가3)',
+          kcal: 620,
+          carb: 72,
+          protein: 34,
+          fat: 19
         },
         {
-          id: 1796715000001,
-          time: '오전 9:30~오후',
-          name: '☕ 아메리카노 2잔 + 나우푸드 아르기닌·오르니틴',
-          kcal: 20,
-          carb: 2,
+          id: 1796806000001,
+          time: '오전 11:00',
+          name: '☕ 아메리카노 + 크레아틴 5g + 아르기닌·오르니틴',
+          kcal: 10,
+          carb: 1,
           protein: 0,
           fat: 0
         }
@@ -1423,6 +1424,12 @@
       },
       watchRecords: [
         {
+          date: '12/09 (수) · 37일차 🔥 3일 연속 PT 완주! 어깨 PT+러닝 90분(534kcal) & 육회·연어 비빔밥 진행 중',
+          weight: '주간 3연속 PT 돌파 (월716 + 화676 + 수534 = 3일 1,926kcal 🔥)',
+          activeKcal: '총 534 kcal (어깨 PT 70분 292kcal·101BPM + 워밍업 6분 68kcal + 마무리 러닝 14분 174kcal·138BPM!)',
+          memo: '🏋️ 수요일 어깨 PT 90분 풀코스 완료! / 🍽️ 점심 육회·연어 비빔밥(620) + 커피(10) = 630kcal · 단 34g · 탄 72g · 지 19g! 저녁 예산 850~920kcal 남음(밥 패스 + 고단백 마감 추천)!'
+        },
+        {
           date: '12/08 (화) · 36일차 🔥 등 PT+러닝 85분 676kcal (마무리 152BPM!) & 부채살 포케 진행 중',
           weight: '아침 95.0kg (물450ml+하체붓기+크레아틴10일 포함 · 뱃살 육안 감소!)',
           activeKcal: '총 676 kcal (등 PT 60분 371kcal·114BPM + 워밍업 13분 126kcal + 마무리 러닝 13분 179kcal·152BPM!)',
@@ -1637,10 +1644,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 36일차(2026-12-08 화) 등 PT+유산소 676kcal + 아메리카노 2잔·부채살 포케(470kcal) 반영
-      if (todayKey === '2026-12-08' && (!raw || !raw.day36TueCoffee2_470V2)) {
+      // 37일차(2026-12-09 수) 어깨 PT+유산소 534kcal + 점심 육회·연어 비빔밥(630kcal) 반영
+      if (todayKey === '2026-12-09' && (!raw || !raw.day37WedPtShoulder534Bibimbap630V1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-12-08') {
+        if (raw && raw.lastDateKey === '2026-12-09') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
