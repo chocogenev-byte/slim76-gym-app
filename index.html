@@ -781,7 +781,7 @@
 
     const defaultData = {
       updatedAt: Date.now(),
-      lastDateKey: '2026-12-13',
+      lastDateKey: '2026-12-14',
       day6SundaySyncedV1: true,
       day6SundayWorkoutDoneV1: true,
       day6SundayLunchSyncedV1: true,
@@ -899,7 +899,8 @@
       day36TueCoffee2_470V2: true,
       day37WedPtShoulder534Bibimbap630V1: true,
       day41SunBike21WhopperEggs979V1: true,
-      lastAction: '41일차(12/13 일) 실내자전거 21분(200kcal) + 테이크핏·와퍼·계란3개 = 979kcal · 단 73g (-1,400kcal 적자 완승!)',
+      day42MonShoulderPoke460V1: true,
+      lastAction: '42일차(12/14 월) 오후 3시 어깨 운동 완료 🔥 + 점심 부채살 포케(460kcal · 단 36g · 지 14g)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1040,47 +1041,29 @@
         }
       ],
       currentWeight: 93.5,
-      todayWatchKcal: 200,
-      todayWatchHr: '실내자전거 21분 완료! (토요일 밤샘 회복일 · 크레아틴 5g + 차전자피 1포 🔥)',
-      waterCups: 6,
+      todayWatchKcal: 350,
+      todayWatchHr: '월요일 오후 3시 어깨 운동 완료! 🔥 (Fitbit 토큰 재연동 대기)',
+      waterCups: 5,
       psylliumLunch: false,
-      psylliumDinner: true,
+      psylliumDinner: false,
       todayMeals: [
         {
-          id: 1797151000004,
-          time: '오후 5:45',
-          name: '🥚 계란 3개 (단 20g)',
-          kcal: 225,
-          carb: 3,
-          protein: 20,
-          fat: 15
+          id: 1797236000002,
+          time: '오후 1:00',
+          name: '🥩 부채살 포케 1그릇 (단 36g · 저지방)',
+          kcal: 450,
+          carb: 42,
+          protein: 36,
+          fat: 14
         },
         {
-          id: 1797151000003,
-          time: '오후 5:20',
-          name: '🍔 버거킹 와퍼 단품 1개 + 차전자피 1포 (단 29g)',
-          kcal: 619,
-          carb: 49,
-          protein: 29,
-          fat: 34
-        },
-        {
-          id: 1797151000002,
-          time: '오후 1:40',
-          name: '☕ 아메리카노 1잔 + 크레아틴 5g',
+          id: 1797236000001,
+          time: '오후 2:20',
+          name: '☕ 아메리카노 + 아르기닌·오르니틴',
           kcal: 10,
           carb: 1,
           protein: 0,
           fat: 0
-        },
-        {
-          id: 1797151000001,
-          time: '오후 1:00',
-          name: '🥤 테이크핏 맥스 1팩 (단 24g)',
-          kcal: 125,
-          carb: 6,
-          protein: 24,
-          fat: 1
         }
       ],
       activeTab: 'diet',
@@ -1443,6 +1426,12 @@
       },
       watchRecords: [
         {
+          date: '12/14 (월) · 42일차 🔥 오후 3시 어깨 운동 완료 & 점심 부채살 포케(460kcal) 진행 중',
+          weight: '새 주간 스타트 (평일 1,450~1,550kcal · 단백질 130g+ 목표)',
+          activeKcal: '오후 3시 어깨 운동 완료 (~350kcal 추정 · Fitbit 토큰 재연동 시 실측 반영)',
+          memo: '🏋️ 월요일 오후 3시 어깨 운동 완주! / 🍽️ 점심 부채살 포케(450) + 커피(10) = 460kcal · 단 36g · 지 14g! 저녁 예산 1,000kcal 남음!'
+        },
+        {
           date: '12/13 (일) · 41일차 🏆 밤샘 회복일 · 자전거 21분 & 와퍼·계란3개·테이크핏 = 979kcal (-1,400kcal 적자!)',
           weight: '회복일 (크레아틴 5g + 차전자피 1포 완료)',
           activeKcal: '실내자전거 21분 (~200kcal · 토요일 밤샘 피로 회복 + 월요일 하체 PT 컨디션 세이브)',
@@ -1669,10 +1658,10 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 41일차(2026-12-13 일) 실내자전거 21분 + 테이크핏·와퍼·계란3개(979kcal) 반영
-      if (todayKey === '2026-12-13' && (!raw || !raw.day41SunBike21WhopperEggs979V1)) {
+      // 42일차(2026-12-14 월) 오후 3시 어깨 운동 + 점심 부채살 포케(460kcal) 반영
+      if (todayKey === '2026-12-14' && (!raw || !raw.day42MonShoulderPoke460V1)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
-        if (raw && raw.lastDateKey === '2026-12-13') {
+        if (raw && raw.lastDateKey === '2026-12-14') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
           if (raw.todayMeals && raw.todayMeals.length > 0) {
             const existingIds = new Set(fresh.todayMeals.map(m => m.id));
