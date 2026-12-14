@@ -902,7 +902,8 @@
       day42MonShoulderPoke460V1: true,
       day42MonFitbitPermanent746V2: true,
       day42MonAddSun10mBikeV3: true,
-      lastAction: '42일차(12/14 월) 핏빗 영구연동 완료 🔥 어깨 PT 77분(587kcal)+걷기 17분(159kcal) = 746kcal 역대급 + 부채살포케(460kcal)!',
+      day42MonTakefit585V4: true,
+      lastAction: '42일차(12/14 월) 어깨 PT 746kcal 🔥 + 포케·테이크핏1팩 = 585kcal · 단 60g · 지 15g (저녁 예산 ~950kcal 남음!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1049,6 +1050,15 @@
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
+        {
+          id: 1797237400003,
+          time: '오후 5:36',
+          name: '🥤 테이크핏 맥스 1팩 (단 24g)',
+          kcal: 125,
+          carb: 6,
+          protein: 24,
+          fat: 1
+        },
         {
           id: 1797236000002,
           time: '오후 1:00',
@@ -1431,7 +1441,7 @@
           date: '12/14 (월) · 42일차 🔥 핏빗 영구연동 완료! 어깨 PT+걷기 94분 746kcal 역대급 & 부채살 포케 진행 중',
           weight: '구글 OAuth 프로덕션 영구 전환 완료 (7일 만료 해제!)',
           activeKcal: '총 746 kcal (어깨 PT 76m50s 587kcal·117BPM + 워밍업 걷기 17m20s 159kcal·0.9km · 수면 6h34m!)',
-          memo: '🏋️ 월요일 어깨 PT 역대급 587kcal(총 746kcal) 완주! / 🍽️ 점심 부채살 포케(450) + 커피(10) = 460kcal · 단 36g · 지 14g! 저녁 예산 1,000kcal 남음!'
+          memo: '🏋️ 월요일 어깨 PT 역대급 587kcal(총 746kcal) 완주! / 🍽️ 점심 부채살 포케(450) + 커피(10) + 오후 테이크핏 1팩(125) = 585kcal · 단 60g · 지 15g! 저녁 예산 865~965kcal 남음!'
         },
         {
           date: '12/13 (일) · 41일차 🏆 밤샘 회복일 · 자전거 31분(21m+10m · ~314kcal) & 와퍼·계란3개·테이크핏 = 979kcal (-1,500kcal 적자!)',
@@ -1672,8 +1682,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 42일차(2026-12-14 월) 핏빗 영구연동 + 어제 10분 자전거 합산 + 오늘 어깨 PT 746kcal 반영
-      if (todayKey === '2026-12-14' && (!raw || !raw.day42MonAddSun10mBikeV3)) {
+      // 42일차(2026-12-14 월) 오후 테이크핏 1팩 추가(585kcal · 단60g) + 어깨 PT 746kcal 반영
+      if (todayKey === '2026-12-14' && (!raw || !raw.day42MonTakefit585V4)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-14') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
