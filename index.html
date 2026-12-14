@@ -901,6 +901,7 @@
       day41SunBike21WhopperEggs979V1: true,
       day42MonShoulderPoke460V1: true,
       day42MonFitbitPermanent746V2: true,
+      day42MonAddSun10mBikeV3: true,
       lastAction: '42일차(12/14 월) 핏빗 영구연동 완료 🔥 어깨 PT 77분(587kcal)+걷기 17분(159kcal) = 746kcal 역대급 + 부채살포케(460kcal)!',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
@@ -1433,10 +1434,10 @@
           memo: '🏋️ 월요일 어깨 PT 역대급 587kcal(총 746kcal) 완주! / 🍽️ 점심 부채살 포케(450) + 커피(10) = 460kcal · 단 36g · 지 14g! 저녁 예산 1,000kcal 남음!'
         },
         {
-          date: '12/13 (일) · 41일차 🏆 밤샘 회복일 · 스피닝 21분(214kcal) & 와퍼·계란3개·테이크핏 = 979kcal (-1,400kcal 적자!)',
+          date: '12/13 (일) · 41일차 🏆 밤샘 회복일 · 자전거 31분(21m+10m · ~314kcal) & 와퍼·계란3개·테이크핏 = 979kcal (-1,500kcal 적자!)',
           weight: '11h22m 꿀잠 회복 (크레아틴 5g + 차전자피 1포 완료)',
-          activeKcal: '실내자전거(스피닝) 21m37s · 214 kcal · 평균 126 BPM (핏빗 실측!)',
-          memo: '🚴‍♂️ 공복 실내자전거 21분(214kcal) 완주! / 🍽️ 테이크핏1팩(125) + 커피(10) + 와퍼 단품(619·차전자피 선타) + 계란 3개(225) = 979kcal · 단 73g · 탄 59g · 지 50g!'
+          activeKcal: '실내자전거 총 31분 (~314 kcal · 1차 21m37s 214kcal·126BPM 핏빗 실측 + 2차 10분 ~100kcal 추가 반영!)',
+          memo: '🚴‍♂️ 실내자전거 21분 + 추가 10분 = 총 31분 완주! / 🍽️ 테이크핏1팩(125) + 커피(10) + 와퍼 단품(619·차전자피 선타) + 계란 3개(225) = 979kcal · 단 73g · 탄 59g · 지 50g!'
         },
         {
           date: '12/11 (금) · 39일차 🚶‍♂️ 야외 대장정 걷기 9.2km · 1,223kcal 소모! (핏빗 실측)',
@@ -1671,8 +1672,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 42일차(2026-12-14 월) 핏빗 영구연동 완료 + 어깨 PT 746kcal 실측 + 부채살 포케(460kcal) 반영
-      if (todayKey === '2026-12-14' && (!raw || !raw.day42MonFitbitPermanent746V2)) {
+      // 42일차(2026-12-14 월) 핏빗 영구연동 + 어제 10분 자전거 합산 + 오늘 어깨 PT 746kcal 반영
+      if (todayKey === '2026-12-14' && (!raw || !raw.day42MonAddSun10mBikeV3)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-14') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
