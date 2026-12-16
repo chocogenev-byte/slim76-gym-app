@@ -906,7 +906,8 @@
       day44WedWeight940Lunch770V1: true,
       day44WedPtLegs668V2: true,
       day44WedFixLunch360V3: true,
-      lastAction: '44일차(12/16 수) 94.0kg 돌파 + 하체 PT 66분 668kcal 🔥 + 현재 섭취 겨우 360kcal (저녁 1,100kcal 여유!)',
+      day44WedDinnerSalmon1455V4: true,
+      lastAction: '44일차(12/16 수) 94.0kg 돌파 + 하체 PT 668kcal + 연어150·계란3·아보카도·샐러드 = 1,455kcal · 단 114g (-1,400kcal 적자!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1049,18 +1050,54 @@
       currentWeight: 94.0,
       todayWatchKcal: 668,
       todayWatchHr: '하체 PT 66분 668kcal (후반 43분 평균 135BPM 🔥) + 94.0kg 벽 돌파!',
-      waterCups: 4,
+      waterCups: 6,
       psylliumLunch: false,
       psylliumDinner: false,
       todayMeals: [
         {
+          id: 1797412800007,
+          time: '오후 6:10',
+          name: '🥑 냉동 아보카도 5조각 (불포화지방)',
+          kcal: 100,
+          carb: 5,
+          protein: 1,
+          fat: 9
+        },
+        {
+          id: 1797412800006,
+          time: '오후 6:10',
+          name: '🥚 계란 3개 (단 20g)',
+          kcal: 225,
+          carb: 3,
+          protein: 20,
+          fat: 15
+        },
+        {
+          id: 1797412800005,
+          time: '오후 6:10',
+          name: '🐟 훈제연어 150g (단 32g · 오메가3)',
+          kcal: 225,
+          carb: 1,
+          protein: 32,
+          fat: 10
+        },
+        {
+          id: 1797412800004,
+          time: '오후 6:10',
+          name: '🥗 그로서리스터프 시즌샐러드 (단 17g)',
+          kcal: 320,
+          carb: 32,
+          protein: 17,
+          fat: 14
+        },
+        {
           id: 1797397500003,
-          time: '오후 2:20',
-          name: '🥪 프레시 샌드위치 1쪽(반쪽) + 아메리카노 (단 10g)',
-          kcal: 235,
-          carb: 25,
-          protein: 10,
-          fat: 8
+          time: '오후 2:20~5:05',
+          name: '🥪 프레시 샌드위치 전체(2쪽) + 아메리카노 (단 20g)',
+          kcal: 460,
+          carb: 49,
+          protein: 20,
+          fat: 16
         },
         {
           id: 1797397500001,
@@ -1435,7 +1472,7 @@
           date: '12/16 (수) · 44일차 🎉 94.0kg 돌파 & 하체 PT 66분 668kcal (후반 135BPM 🔥) 완주!',
           weight: '94.0 kg (크레아틴 풀포화 수분 제외 실질 ~92kg 초중반! 허리 뱃살 육안 감소!)',
           activeKcal: '총 668 kcal (하체 PT 1부 23분 225kcal·119BPM + 2부 43분 443kcal·135BPM 핏빗 실측!)',
-          memo: '🏋️ 월(746)·화(439)·수 하체(668) 3일 연속 1,853kcal 돌파! / 🍽️ 현재 섭취 겨우 360kcal·단 34g(테이크핏 125 + 샌드위치 1쪽·커피 235 · 시즌샐러드 미섭취)! 저녁 예산 1,100kcal 넉넉!'
+          memo: '🏋️ 월(746)·화(439)·수 하체(668) 3일 연속 1,853kcal 돌파! / 🍽️ 총 1,455kcal · 단 114g · 탄 96g · 지 65g (테이크핏 125 + 샌드위치·커피 460 + 시즌샐러드 320 + 훈제연어150g 225 + 계란3개 225 + 아보카도5조각 100 · -1,400kcal 초대형 적자!)'
         },
         {
           date: '12/15 (화) · 43일차 💪 아파트 팔 45분+러닝 17분(총 439kcal) & 수지스 닭가슴살 2덩이 단백질 145g 마감!',
@@ -1688,8 +1725,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 44일차(2026-12-16 수) 실제 점심(샌드위치 1쪽+테이크핏=360kcal) 정정 + 하체 PT 668kcal 반영
-      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedFixLunch360V3)) {
+      // 44일차(2026-12-16 수) 저녁 연어150+계란3+아보카도5+샐러드(총 1,455kcal · 단114g) + 하체 PT 668kcal 반영
+      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedDinnerSalmon1455V4)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-16') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
