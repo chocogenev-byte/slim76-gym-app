@@ -904,7 +904,8 @@
       day42MonAddSun10mBikeV3: true,
       day42MonTakefit585V4: true,
       day44WedWeight940Lunch770V1: true,
-      lastAction: '44일차(12/16 수) 체중 94.0kg 돌파 🔥 (크레아틴 풀로딩+오후 기준 -1.0kg↓ · 공복 환산 92kg대 신기록!)',
+      day44WedPtLegs668V2: true,
+      lastAction: '44일차(12/16 수) 94.0kg 돌파 + 하체 PT 66분 668kcal(후반 135BPM 🔥) 완주! 월~수 3일 1,853kcal!',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1045,8 +1046,8 @@
         }
       ],
       currentWeight: 94.0,
-      todayWatchKcal: 0,
-      todayWatchHr: '44일차 진행 중 (아까 체중 94.0kg 찍음 🔥 · 95kg 벽 완벽 돌파!)',
+      todayWatchKcal: 668,
+      todayWatchHr: '하체 PT 66분 668kcal (후반 43분 평균 135BPM 🔥) + 94.0kg 벽 돌파!',
       waterCups: 4,
       psylliumLunch: false,
       psylliumDinner: false,
@@ -1439,15 +1440,15 @@
       },
       watchRecords: [
         {
-          date: '12/16 (수) · 44일차 🎉 95kg 벽 돌파 → 94.0kg 달성!! (크레아틴 풀포화 상태 신기록 페이스!)',
-          weight: '94.0 kg (크레아틴 수분 ~1.2kg 제외 실질 ~92kg 후반! 12/08 95.0kg 대비 -1.0kg↓)',
-          activeKcal: '44일차 진행 중',
-          memo: '🍽️ 점심: 테이크핏 1팩(125) + 시즌샐러드(420) + 프레시 샌드위치 반쪽(225) = 770kcal · 단 51g! 저녁 예산 700~780kcal(단백질 75g+) 남음!'
+          date: '12/16 (수) · 44일차 🎉 94.0kg 돌파 & 하체 PT 66분 668kcal (후반 135BPM 🔥) 완주!',
+          weight: '94.0 kg (크레아틴 풀포화 수분 제외 실질 ~92kg 초중반! 허리 뱃살 육안 감소!)',
+          activeKcal: '총 668 kcal (하체 PT 1부 23분 225kcal·119BPM + 2부 43분 443kcal·135BPM 핏빗 실측!)',
+          memo: '🏋️ 월(746)·화(439)·수 하체(668) 3일 연속 1,853kcal 돌파! / 🍽️ 점심: 테이크핏 1팩(125) + 시즌샐러드(420) + 프레시 샌드위치 반쪽(225) = 770kcal · 단 51g! 저녁 고단백 700kcal 남음!'
         },
         {
-          date: '12/15 (화) · 43일차 💪 아파트 팔 풀코스 + 러닝 17분(144BPM · 236kcal) & 수지스 닭가슴살 2덩이 단백질 145g 마감!',
+          date: '12/15 (화) · 43일차 💪 아파트 팔 45분+러닝 17분(총 439kcal) & 수지스 닭가슴살 2덩이 단백질 145g 마감!',
           weight: '수면 6h30m (이틀 연속 01:23~08:59 꿀리듬!)',
-          activeKcal: '아파트 팔 근력(로프 푸시다운·암컬·해머컬) + 러닝머신 17m10s 236kcal·144BPM·1.30km (핏빗 실측!)',
+          activeKcal: '총 439 kcal (팔 근력 45m19s 203kcal·101BPM + 러닝머신 17m10s 236kcal·144BPM 핏빗 실측!)',
           memo: '🍽️ 서브웨이 로티세리 30cm(820) + 테이크핏 1팩(125) + 커피(10) + 저녁 남은 닭갈비·수지스 닭가슴살 2덩이(210·단44g)·발아현미밥(305) = ~1,670kcal · 단백질 145g+ 완승!'
         },
         {
@@ -1695,8 +1696,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 44일차(2026-12-16 수) 94.0kg 돌파 + 43일차(화) 마감 + 점심 770kcal 반영
-      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedWeight940Lunch770V1)) {
+      // 44일차(2026-12-16 수) 94.0kg 돌파 + 하체 PT 668kcal 실측 + 점심 770kcal 반영
+      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedPtLegs668V2)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-16') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
