@@ -905,7 +905,8 @@
       day42MonTakefit585V4: true,
       day44WedWeight940Lunch770V1: true,
       day44WedPtLegs668V2: true,
-      lastAction: '44일차(12/16 수) 94.0kg 돌파 + 하체 PT 66분 668kcal(후반 135BPM 🔥) 완주! 월~수 3일 1,853kcal!',
+      day44WedFixLunch360V3: true,
+      lastAction: '44일차(12/16 수) 94.0kg 돌파 + 하체 PT 66분 668kcal 🔥 + 현재 섭취 겨우 360kcal (저녁 1,100kcal 여유!)',
       ptSessionsDone: 4,
       ptGymMode: 'apt',
       ptNotes: [
@@ -1054,21 +1055,12 @@
       todayMeals: [
         {
           id: 1797397500003,
-          time: '오후 2:00',
-          name: '🥪 그로서리스터프 프레시 샌드위치 반쪽 (단 10g)',
-          kcal: 225,
-          carb: 24,
+          time: '오후 2:20',
+          name: '🥪 프레시 샌드위치 1쪽(반쪽) + 아메리카노 (단 10g)',
+          kcal: 235,
+          carb: 25,
           protein: 10,
           fat: 8
-        },
-        {
-          id: 1797397500002,
-          time: '오후 2:00',
-          name: '🥗 그로서리스터프 시즌샐러드 + 아메리카노 (단 17g)',
-          kcal: 420,
-          carb: 32,
-          protein: 17,
-          fat: 22
         },
         {
           id: 1797397500001,
@@ -1443,7 +1435,7 @@
           date: '12/16 (수) · 44일차 🎉 94.0kg 돌파 & 하체 PT 66분 668kcal (후반 135BPM 🔥) 완주!',
           weight: '94.0 kg (크레아틴 풀포화 수분 제외 실질 ~92kg 초중반! 허리 뱃살 육안 감소!)',
           activeKcal: '총 668 kcal (하체 PT 1부 23분 225kcal·119BPM + 2부 43분 443kcal·135BPM 핏빗 실측!)',
-          memo: '🏋️ 월(746)·화(439)·수 하체(668) 3일 연속 1,853kcal 돌파! / 🍽️ 점심: 테이크핏 1팩(125) + 시즌샐러드(420) + 프레시 샌드위치 반쪽(225) = 770kcal · 단 51g! 저녁 고단백 700kcal 남음!'
+          memo: '🏋️ 월(746)·화(439)·수 하체(668) 3일 연속 1,853kcal 돌파! / 🍽️ 현재 섭취 겨우 360kcal·단 34g(테이크핏 125 + 샌드위치 1쪽·커피 235 · 시즌샐러드 미섭취)! 저녁 예산 1,100kcal 넉넉!'
         },
         {
           date: '12/15 (화) · 43일차 💪 아파트 팔 45분+러닝 17분(총 439kcal) & 수지스 닭가슴살 2덩이 단백질 145g 마감!',
@@ -1696,8 +1688,8 @@
 
     function normalizeState(raw) {
       const todayKey = new Date().toLocaleDateString('sv-SE');
-      // 44일차(2026-12-16 수) 94.0kg 돌파 + 하체 PT 668kcal 실측 + 점심 770kcal 반영
-      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedPtLegs668V2)) {
+      // 44일차(2026-12-16 수) 실제 점심(샌드위치 1쪽+테이크핏=360kcal) 정정 + 하체 PT 668kcal 반영
+      if (todayKey === '2026-12-16' && (!raw || !raw.day44WedFixLunch360V3)) {
         const fresh = JSON.parse(JSON.stringify(defaultData));
         if (raw && raw.lastDateKey === '2026-12-16') {
           if (raw.waterCups && raw.waterCups > fresh.waterCups) fresh.waterCups = raw.waterCups;
